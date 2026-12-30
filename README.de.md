@@ -3,7 +3,7 @@
 > [!NOTE]
 > Sprache / Language: **[Switch to English version (README.md)](README.md)** | Deutsch (aktiv)
 
-Ein KI-Entwurf liest sich oft rund, auch wenn irgendwo eine Zahl verrutscht, ein Randfall fehlt oder ein Test zu wenig prüft. Genau hier helfen diese beiden eigenständigen Prüf-Plugins weiter. Sie sind kein Autopilot zum blinden Abnicken, sondern ein Werkzeug für echtes gegenseitiges Arbeiten zwischen Mensch und KI. Beide laufen problemlos nebeneinander und lassen sich jederzeit einzeln ein- oder ausschalten.
+Ein KI-Entwurf liest sich oft rund, auch wenn irgendwo eine Zahl verrutscht, ein Randfall fehlt oder ein Test zu wenig prüft. Genau hier helfen diese eigenständigen Prüf-Plugins für Google Antigravity und Claude weiter. Sie sind kein Autopilot zum blinden Abnicken, sondern ein Werkzeug für echtes gegenseitiges Arbeiten zwischen Mensch und KI. Alle Varianten laufen problemlos nebeneinander und lassen sich jederzeit einzeln ein- oder ausschalten.
 
 ## Gegenseitiges Arbeiten statt Blindflug
 
@@ -24,7 +24,7 @@ Beide Plugins haben eine klare Rolle, damit du je nach Aufgabe das passende Werk
 | Start | `/gegenpruefung` | `/gegenpruefung-swarm` oder Custom Agent `gegenpruefung-swarm` |
 | Prüfspuren | Spur A (Belege, Neon Medium), Spur B (allgemeine Fragen, Neon Low) | Spur A (Belege, Neon Medium), Spur B (Code & Risiken, Carbon High), Spur C (SEO, Search Console, Usability & KI-Sichtbarkeit, Hydrogen XHigh), Spur D (mind. 5 Fragen + 2 Gegenfragen ohne Antworten, Carbon High) |
 | Verbrauch | Sparsam | Spürbar mehr Zeit und Kontingent |
-| Version | `1.1.0` | `1.1.0` |
+| Version | `1.2.0` | `1.2.0` |
 | Details | [plugins/gegenpruefung](plugins/gegenpruefung/README.md) | [plugins/gegenpruefung-swarm](plugins/gegenpruefung-swarm/README.md) |
 
 ## Alltagssprache, Nebenbefunde und die Spuren C und D
@@ -39,21 +39,32 @@ Spur D folgt einer einfachen Spielregel: Sie lässt jede Frage bewusst unbeantwo
 
 Die beiden Plugins prüfen Inhalte, schreiben aber selbst keine Texte um. Für die redaktionelle Überarbeitung deutscher Texte und zum Glätten typischer KI-Schreibmuster lassen sich optional `/textpass` und `/humanizer-de` ergänzend dazunehmen. Beide Prüf-Plugins bleiben davon unabhängig und funktionieren jederzeit allein.
 
-## Nativ für Google Antigravity
+## Nativ für Google Antigravity und Claude (`Claude Code · Cowork · Claude apps`)
 
-Dieses Repository ist direkt als Plugin-Sammlung für Google Antigravity (App, CLI und IDE) aufgebaut und nutzt Custom Agents sowie das eingebaute Swarm-Board. Für die voreingestellten Modellstufen (`gemini-4-neon-medium`, `gemini-4-carbon-high`, `gemini-4-hydrogen-xhigh` und `gemini-4-neon-low`) braucht man ein passendes Antigravity-Kontingent. Bei Bedarf lassen sich die Modelle in der jeweiligen `SKILL.md` leicht anpassen.
+Dieses Repository bringt inzwischen fertige Plugins für beide Welten mit:
 
-## Übertragbar auf Codex, Claude Code und Cursor
+- **Google Antigravity (App, CLI und IDE):** Die zwei getrennten Plugins `plugins/gegenpruefung/` (2 Spuren) und `plugins/gegenpruefung-swarm/` (4 Spuren ABCD) mit Custom Agents und eingebautem Swarm-Board. Für die voreingestellten Modellstufen (`gemini-4-neon-medium`, `gemini-4-carbon-high`, `gemini-4-hydrogen-xhigh` und `gemini-4-neon-low`) braucht man ein passendes Antigravity-Kontingent. Wenn du für einzelne Spuren oder den ganzen Lauf ein anderes verfügbares Modell vorgibst, hat deine Wahl immer Vorrang.
+- **Claude (`Claude Code · Cowork · Claude apps`):** Das fertige Claude-Plugin unter [claude/plugins/cross-checking](claude/plugins/cross-checking/README.md) samt Katalogdatei `.claude-plugin/marketplace.json`, eigenem Icon und [PRIVACY.md](PRIVACY.md) / [PRIVACY.en.md](PRIVACY.en.md). Es bündelt beide Modi (`/cross-checking` mit 2 Spuren und `/cross-checking-abcd` mit 4 Spuren ABCD) sowie fünf schreibgeschützte Subagenten (`sonnet`, `haiku`, `opus`). Wenn du für eine Spur ein anderes Claude-Modell vorgibst, hat deine Wahl immer Vorrang. Läuft das Plugin in einer Claude-Umgebung ohne getrennte Subagenten, benennt es diese Grenze offen, statt mehrere Instanzen vorzutäuschen.
 
-Das Rollen- und Prüfprinzip (Belege am Original, getrennte Fachspuren, Nebenbefunde und offene Gegenfragen ohne eigene Antworten) lässt sich gut auf andere KI-Umgebungen übertragen. Nur das parallele Mischen verschiedener Gemini-Modellfamilien ist eine Besonderheit von Antigravity. In anderen Systemen baut man die Spuren einfach mit den dort verfügbaren Modellen und parallelen Agenten nach:
+## Installation in Claude Code
 
-| Zielsystem | Was beim Umbau angepasst wird |
+```bash
+claude plugin marketplace add olwulf-commits/cross-checking
+claude plugin install cross-checking@cross-checking
+```
+
+Danach stehen `/cross-checking` (2 Spuren für alle Themen) und `/cross-checking-abcd` (4 Spuren für Web, Code, SEO, Usability und offene Gegenfragen) direkt bereit.
+
+## Übertragbar auf Codex und Cursor
+
+Das Rollen- und Prüfprinzip (Belege am Original, getrennte Fachspuren, Nebenbefunde und offene Gegenfragen ohne eigene Antworten) lässt sich genauso auf weitere KI-Umgebungen übertragen:
+
+| Zielsystem | Status / was angepasst wird |
 | --- | --- |
-| OpenAI Codex | Rollen aus `SKILL.md` übernehmen, statt `swarm` parallele Subagenten oder getrennte Läufe nutzen und Modellnamen auf OpenAI umstellen. |
-| Claude Code | Agenten unter `.claude/agents/*.md` und Abläufe als Slash-Commands unter `.claude/commands/*.md` ablegen, parallele Subagenten nutzen und Modellnamen auf Claude umstellen. |
+| Google Antigravity | Fertig enthalten unter `plugins/gegenpruefung/` und `plugins/gegenpruefung-swarm/`. |
+| Claude Code / Claude | Fertig enthalten über `.claude-plugin/marketplace.json` und `claude/plugins/cross-checking/`. |
+| OpenAI Codex | Rollen aus `SKILL.md` übernehmen, parallele Subagenten oder getrennte Läufe nutzen und Modellnamen auf OpenAI umstellen. |
 | Cursor / andere Agenten | Rollen (`Spur A–D`) als getrennte Rules oder Prompts verwenden und Lese- sowie Geheimnisschutz über die dortigen Berechtigungen absichern. |
-
-Eigene Portierungen lassen sich später übersichtlich neben `plugins/` ablegen, etwa unter `variants/codex/` oder `variants/claude-code/`. Aktuell enthält dieses Repository ausschließlich die nativen Antigravity-Plugins.
 
 ## Installation in Google Antigravity
 
@@ -67,6 +78,6 @@ Eigene Portierungen lassen sich später übersichtlich neben `plugins/` ablegen,
 
 ## Schutzgrenzen und Lizenz
 
-Alle Prüfer lesen nur mit und verändern keine Dateien. In Swarm-Läufen hält eine klare Prompt-Sperre diese Grenze ein; der Koordinator lässt Produktivdateien unangetastet und legt höchstens geschwärzte temporäre Auszüge oder bei themenfremden Nebenbefunden eine eigene Nebenplan-Datei im vorgesehenen Plan-Ordner an. Geheimnisse wie `.env`-Dateien, lokale Secrets-Ordner, SSH-Schlüssel, Tokens oder Passwörter bleiben unangetastet und werden nicht ausgegeben. Beide Plugins kommen ohne persönliche Rechnerpfade aus und laufen eigenständig.
+Alle Prüfer lesen nur mit und verändern keine Dateien. In Swarm-Läufen hält eine klare Prompt-Sperre diese Grenze ein, in Claude zusätzlich die reine Lese-Werkzeugliste (`Read`, `Grep`, `Glob`); der Koordinator lässt Produktivdateien unangetastet und legt höchstens geschwärzte temporäre Auszüge oder bei themenfremden Nebenbefunden eine eigene Nebenplan-Datei im vorgesehenen Plan-Ordner an. Geheimnisse wie `.env`-Dateien, lokale Secrets-Ordner, SSH-Schlüssel, Tokens oder Passwörter bleiben unangetastet und werden nicht ausgegeben. Alle Plugins kommen ohne persönliche Rechnerpfade aus und laufen eigenständig.
 
-Im Ordner [docs/](docs/README.md) entsteht später eine gemeinsame zweisprachige HTML-Übersichtsseite für GitHub Pages. Alle Änderungen und Versionssprünge beider Plugins stehen im [CHANGELOG.md](CHANGELOG.md). Das gesamte Paket steht unter der MIT-Lizenz ([LICENSE](LICENSE)) und darf frei genutzt, geteilt und an andere KI-Instanzen angepasst werden.
+Im Ordner [docs/](docs/README.md) entsteht später eine gemeinsame zweisprachige HTML-Übersichtsseite für GitHub Pages. Datenschutzhinweise stehen unter [PRIVACY.md](PRIVACY.md) und [PRIVACY.en.md](PRIVACY.en.md), alle Änderungen und Versionssprünge im [CHANGELOG.md](CHANGELOG.md). Das gesamte Paket steht unter der MIT-Lizenz ([LICENSE](LICENSE)) und darf frei genutzt, geteilt und an andere KI-Instanzen angepasst werden.

@@ -3,7 +3,7 @@
 > [!NOTE]
 > Sprache / Language: English (active) | **[Zur deutschen Version wechseln (README.de.md)](README.de.md)**
 
-An AI draft often reads smoothly even when a number slipped, an edge case is missing, or a test checks too little. That is where these two standalone review plugins help. They are not an autopilot for rubber-stamping results, but a tool for genuine back-and-forth work between human and AI. Both run happily side by side and can be switched on or off individually at any time.
+An AI draft often reads smoothly even when a number slipped, an edge case is missing, or a test checks too little. That is where these standalone review plugins for Google Antigravity and Claude help. They are not an autopilot for rubber-stamping results, but a tool for genuine back-and-forth work between human and AI. All variants run happily side by side and can be switched on or off individually at any time.
 
 ## Working together instead of flying blind
 
@@ -24,7 +24,7 @@ Both plugins have a clear role so you can pick the right tool for the task at ha
 | How to start | `/gegenpruefung` | `/gegenpruefung-swarm` or custom agent `gegenpruefung-swarm` |
 | Review tracks | Track A (evidence, Neon Medium), Track B (general questions, Neon Low) | Track A (evidence, Neon Medium), Track B (code & risks, Carbon High), Track C (SEO, Search Console, usability & AI citation readiness, Hydrogen XHigh), Track D (at least 5 questions + 2 counter-questions without answers, Carbon High) |
 | Resource usage | Light | Noticeably more time and quota |
-| Version | `1.1.0` | `1.1.0` |
+| Version | `1.2.0` | `1.2.0` |
 | Details | [plugins/gegenpruefung](plugins/gegenpruefung/README.md) | [plugins/gegenpruefung-swarm](plugins/gegenpruefung-swarm/README.md) |
 
 ## Plain language, side findings, and Tracks C and D
@@ -39,21 +39,32 @@ Track D follows one simple rule: it leaves every question intentionally unanswer
 
 Both plugins review content without rewriting it themselves. When German copy needs editorial polishing or cleanup of typical AI phrasing, `/textpass` and `/humanizer-de` pair nicely with them. Both cross-checking plugins stay independent and work on their own at any time.
 
-## Native for Google Antigravity
+## Native for Google Antigravity and Claude (`Claude Code · Cowork · Claude apps`)
 
-This repository is packaged directly for Google Antigravity (App, CLI, and IDE) and uses custom agents along with the built-in Swarm board. Running the default model tiers (`gemini-4-neon-medium`, `gemini-4-carbon-high`, `gemini-4-hydrogen-xhigh`, and `gemini-4-neon-low`) requires matching Antigravity quota. If needed, you can easily adjust the models in each plugin's `SKILL.md`.
+This repository now ships ready-to-use plugins for both environments:
 
-## Portable to Codex, Claude Code, and Cursor
+- **Google Antigravity (App, CLI, and IDE):** Two separate plugins under `plugins/gegenpruefung/` (2 tracks) and `plugins/gegenpruefung-swarm/` (4 tracks ABCD) using custom agents and the built-in Swarm board. Running the default model tiers (`gemini-4-neon-medium`, `gemini-4-carbon-high`, `gemini-4-hydrogen-xhigh`, and `gemini-4-neon-low`) requires matching Antigravity quota. Whenever you explicitly request a different available model for individual tracks or the whole run, your choice takes precedence.
+- **Claude (`Claude Code · Cowork · Claude apps`):** A ready-to-submit Claude plugin under [claude/plugins/cross-checking](claude/plugins/cross-checking/README.md) with root catalog `.claude-plugin/marketplace.json`, custom icon, and [PRIVACY.en.md](PRIVACY.en.md) / [PRIVACY.md](PRIVACY.md). It bundles both modes (`/cross-checking` 2-track and `/cross-checking-abcd` 4-track ABCD) plus five strictly read-only subagents (`sonnet`, `haiku`, `opus`). Whenever you ask for a different Claude model on a track, your choice takes precedence. If run in a Claude environment without isolated subagents, the skill explicitly reports that limitation instead of faking separate instances.
 
-The role and review idea (source evidence, dedicated specialist tracks, side findings, and open counter-questions without own answers) carries over well to other AI environments. Only mixing different Gemini model families in parallel is specific to Antigravity. In other setups, you simply recreate the tracks with the models and parallel agents available there:
+## Installation in Claude Code
 
-| Target system | What gets adapted |
+```bash
+claude plugin marketplace add olwulf-commits/cross-checking
+claude plugin install cross-checking@cross-checking
+```
+
+After installation, `/cross-checking` (2 tracks for any topic) and `/cross-checking-abcd` (4 tracks for web, code, SEO, usability, and unanswered counter-questions) are ready to use.
+
+## Portable to Codex and Cursor
+
+The role and review idea (source evidence, dedicated specialist tracks, side findings, and open counter-questions without own answers) carries over cleanly to other AI platforms as well:
+
+| Target system | Status / what gets adapted |
 | --- | --- |
-| OpenAI Codex | Reuse the roles from `SKILL.md`, swap `swarm` for parallel subagents or separate runs, and switch model names to OpenAI models. |
-| Claude Code | Place agents under `.claude/agents/*.md` and workflows as slash commands under `.claude/commands/*.md`, run parallel subagents, and switch model names to Claude models. |
-| Cursor / other agents | Use the four roles (`Track A–D`) as separate rules or prompts and back up the read-only and secret boundaries with platform permissions. |
-
-Community ports can later live neatly alongside `plugins/`, for example under `variants/codex/` or `variants/claude-code/`. Right now, this repository ships the native Antigravity plugins only.
+| Google Antigravity | Ready to use under `plugins/gegenpruefung/` and `plugins/gegenpruefung-swarm/`. |
+| Claude Code / Claude | Ready to use via `.claude-plugin/marketplace.json` and `claude/plugins/cross-checking/`. |
+| OpenAI Codex | Reuse the roles from `SKILL.md`, use parallel subagents or separate runs, and map model names to OpenAI models. |
+| Cursor / other agents | Use the four roles (`Track A–D`) as separate rules or prompts and back up read-only and secret boundaries with platform permissions. |
 
 ## Installation in Google Antigravity
 
@@ -67,6 +78,6 @@ Community ports can later live neatly alongside `plugins/`, for example under `v
 
 ## Safety boundaries and license
 
-All reviewers only read along and do not modify files. In Swarm runs, a clear prompt boundary keeps this line; the coordinator leaves production files untouched and at most writes redacted temporary extracts or a dedicated side-plan file in the user's configured plans folder for off-topic side findings. Secrets such as `.env` files, local secret folders, SSH keys, tokens, or passwords stay untouched and are never printed. Both plugins come without personal machine paths and run standalone.
+All reviewers only read along and do not modify files. In Swarm runs, a clear prompt boundary keeps this line, and in Claude the read-only tool list (`Read`, `Grep`, `Glob`) reinforces it; the coordinator leaves production files untouched and at most writes redacted temporary extracts or a dedicated side-plan file in the user's configured plans folder for off-topic side findings. Secrets such as `.env` files, local secret folders, SSH keys, tokens, or passwords stay untouched and are never printed. All plugins come without personal machine paths and run standalone.
 
-A shared bilingual HTML overview page for GitHub Pages will follow under [docs/](docs/README.md). All releases and version updates for both plugins are tracked in [CHANGELOG.md](CHANGELOG.md). The whole package is released under the MIT License ([LICENSE](LICENSE)) and may be freely used, shared, and adapted to other AI platforms.
+A shared bilingual HTML overview page for GitHub Pages will follow under [docs/](docs/README.md). Privacy notices are provided in [PRIVACY.en.md](PRIVACY.en.md) and [PRIVACY.md](PRIVACY.md), and all releases and version updates are tracked in [CHANGELOG.md](CHANGELOG.md). The whole package is released under the MIT License ([LICENSE](LICENSE)) and may be freely used, shared, and adapted to other AI platforms.

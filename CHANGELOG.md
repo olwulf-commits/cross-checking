@@ -3,8 +3,14 @@
 All notable changes to this repository and its plugins are documented in this file.
 Every change updates the version number in the affected `plugin.json` (Semantic Versioning: `MAJOR.MINOR.PATCH`) and adds an entry here.
 
-Alle wichtigen Änderungen an diesem Repository und beiden Plugins werden hier festgehalten.
+Alle wichtigen Änderungen an diesem Repository und seinen Plugins werden hier festgehalten.
 Bei jeder Änderung wird die Versionsnummer in der jeweiligen `plugin.json` erhöht (Semantic Versioning: `MAJOR.MINOR.PATCH`) und hier dokumentiert.
+
+## [1.2.0] - 2026-12-30
+
+### Added / Hinzugefügt
+- **Claude plugin (`claude/plugins/cross-checking`, `1.2.0`) & `.claude-plugin/marketplace.json`**: Official Claude plugin bundle for `Claude Code · Cowork · Claude apps` with two skills (`/cross-checking` 2-track and `/cross-checking-abcd` 4-track ABCD), five strictly read-only subagents (`track-a-evidence`, `track-b-questions`, `track-b-code-risks`, `track-c-seo-usability-ai`, `track-d-open-questions` using `["Read", "Grep", "Glob"]` and default tiers `sonnet`/`haiku`/`opus`), explicit user model override precedence, honest single-context fallback reporting, custom icon (`assets/icon.png`), and bilingual privacy notices (`PRIVACY.md`, `PRIVACY.en.md`).
+- **`gegenpruefung` (`1.2.0`) & `gegenpruefung-swarm` (`1.2.0`)**: Explicit user model override precedence in both Antigravity skills (any explicitly requested available model per track or whole run overrides defaults, with honest reporting if unavailable and transparent model listing in the report).
 
 ## [1.1.0] - 2026-12-30
 

@@ -1,0 +1,14 @@
+{
+  "name": "cross-checking",
+  "description": "Independent AI cross-checking plugin (2-track & 4-track ABCD) for human-in-the-loop quality review",
+  "owner": {
+    "name": "Olaf Wulf"
+  },
+  "plugins": [
+    {
+      "name": "cross-checking",
+      "source": "./claude/plugins/cross-checking",
+      "description": "Independent read-only 2-track and 4-track ABCD cross-checking with unanswered counter-questions and automatic side-finding separation"
+    }
+  ]
+}
