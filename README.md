@@ -1,0 +1,71 @@
+English | [Deutsch](README.de.md)
+
+# Cross-Checking Plugins (2-Track & 4-Track ABCD Swarm)
+
+An AI draft often reads smoothly even when a number slipped, an edge case is missing, or a test checks too little. That is where these two standalone review plugins help. They are not an autopilot for rubber-stamping results, but a tool for genuine back-and-forth work between human and AI. Both run happily side by side and can be switched on or off individually at any time.
+
+## Working together instead of flying blind
+
+These plugins shine when you stay actively engaged with the topic. Naming your own focus areas up front — such as logic, consistency, purpose, whether the goal is actually met, SEO, or weak spots — keeps you in the driver's seat and sharpens control.
+
+At the same time, the reviewers do not stop at answering your narrow prompt. Through separate angles, unanswered counter-questions, and clearly separated side findings, they help you look beyond the immediate task. That brings overlooked areas and risks onto the table early, without blurring the main verdict.
+
+## Which plugin fits which job?
+
+Both plugins have a clear role so you can pick the right tool for the task at hand:
+
+- **`gegenpruefung` (2 Tracks) — universal for anything:** Works across any everyday topic or format, whether texts, articles, plans, code, configs, video, audio, music, speech, usability, or general drafts.
+- **`gegenpruefung-swarm` (4 Tracks ABCD) — built especially for web projects:** Focused primarily on web development, website projects, web plans, and online publishing — ideal before a theme refactor, new features, plugins, or key articles (for non-web tasks, Track C cleanly skips the SEO checks).
+
+| Feature | `gegenpruefung` (2 Tracks) | `gegenpruefung-swarm` (4 Tracks ABCD) |
+| --- | --- | --- |
+| Focus | Universal for all topics and formats | Web development, web plans, websites, and online publishing |
+| How to start | `/gegenpruefung` | `/gegenpruefung-swarm` or custom agent `gegenpruefung-swarm` |
+| Review tracks | Track A (evidence, Neon Medium), Track B (general questions, Neon Low) | Track A (evidence, Neon Medium), Track B (code & risks, Carbon High), Track C (SEO, Search Console, usability & AI citation readiness, Hydrogen XHigh), Track D (at least 5 questions + 2 counter-questions without answers, Carbon High) |
+| Resource usage | Light | Noticeably more time and quota |
+| Version | `1.0.0` | `1.0.0` |
+| Details | [plugins/gegenpruefung](plugins/gegenpruefung/README.md) | [plugins/gegenpruefung-swarm](plugins/gegenpruefung-swarm/README.md) |
+
+## Plain language, side findings, and Tracks C and D
+
+Both plugins are made not just for developers, but for anyone who wants to truly understand and verify AI output. Every review opens with a clear overall verdict (`ABGENOMMEN`, `ABGELEHNT`, or `OFFEN`), lists individual findings with exact file and line locations, highlights notable side findings separately from the main verdict, and wraps up by grouping everything that already checks out.
+
+Inside `gegenpruefung-swarm`, Track C and Track D look out for things that easily slip past everyday reviews. On web and content work, Track C checks SEO, Google Search Console signals, duplicate content and topic cannibalization, usability, and AI readability. The goal is simple: structure pages so AI systems link back to the source instead of quietly pulling raw facts without sending readers.
+
+Track D follows one simple rule: it leaves every question intentionally unanswered. Instead, it gathers at least five open questions and at least two fundamental counter-questions. That makes the difference. Because the model cannot talk itself into comfortable answers, those questions often land right on the real blind spots. Only afterward does the coordinator walk through each question directly against the originals. If you want maximum independence, launch `gegenpruefung-swarm` from the agent menu in a fresh chat so the coordinator is not the same agent that just wrote the draft.
+
+## Companion tools for German texts
+
+Both plugins review content without rewriting it themselves. When German copy needs editorial polishing or cleanup of typical AI phrasing, `/textpass` and `/humanizer-de` pair nicely with them. Both cross-checking plugins stay independent and work on their own at any time.
+
+## Native for Google Antigravity
+
+This repository is packaged directly for Google Antigravity (App, CLI, and IDE) and uses custom agents along with the built-in Swarm board. Running the default model tiers (`gemini-4-neon-medium`, `gemini-4-carbon-high`, `gemini-4-hydrogen-xhigh`, and `gemini-4-neon-low`) requires matching Antigravity quota. If needed, you can easily adjust the models in each plugin's `SKILL.md`.
+
+## Portable to Codex, Claude Code, and Cursor
+
+The role and review idea (source evidence, dedicated specialist tracks, side findings, and open counter-questions without own answers) carries over well to other AI environments. Only mixing different Gemini model families in parallel is specific to Antigravity. In other setups, you simply recreate the tracks with the models and parallel agents available there:
+
+| Target system | What gets adapted |
+| --- | --- |
+| OpenAI Codex | Reuse the roles from `SKILL.md`, swap `swarm` for parallel subagents or separate runs, and switch model names to OpenAI models. |
+| Claude Code | Place agents under `.claude/agents/*.md` and workflows as slash commands under `.claude/commands/*.md`, run parallel subagents, and switch model names to Claude models. |
+| Cursor / other agents | Use the four roles (`Track A–D`) as separate rules or prompts and back up the read-only and secret boundaries with platform permissions. |
+
+Community ports can later live neatly alongside `plugins/`, for example under `variants/codex/` or `variants/claude-code/`. Right now, this repository ships the native Antigravity plugins only.
+
+## Installation in Google Antigravity
+
+1. On GitHub, download the repository via Code → Download ZIP or clone it.
+2. Copy the plugin folder you want (`plugins/gegenpruefung`, `plugins/gegenpruefung-swarm`, or both) into your global plugins directory. Because `.gemini` is hidden, pressing `Cmd + Shift + .` in macOS Finder makes it visible:
+   - macOS / Linux: `~/.gemini/config/plugins/`
+   - Windows: `%USERPROFILE%\.gemini\config\plugins\`
+   - As a quick check, `plugin.json` should sit directly at `~/.gemini/config/plugins/gegenpruefung/plugin.json` or `~/.gemini/config/plugins/gegenpruefung-swarm/plugin.json`, rather than copying the whole repository as one outer folder.
+3. Once copied, Antigravity picks up new plugins on its own. If a plugin does not appear in the UI right away, a quick app reload helps.
+4. Start a review in chat with `/gegenpruefung` or `/gegenpruefung-swarm`, or select `gegenpruefung-swarm` directly from the agent menu. The `customization://` links inside the individual plugin READMEs open plugin settings directly inside Antigravity and are not clickable in the GitHub web browser. *(The current reviewer prompts inside `plugins/` are written in German.)*
+
+## Safety boundaries and license
+
+All reviewers only read along and do not modify files. In Swarm runs, a clear prompt boundary keeps this line; the coordinator leaves production files untouched and at most writes redacted temporary extracts outside the project folder. Secrets such as `.env` files, local secret folders, SSH keys, tokens, or passwords stay untouched and are never printed. Both plugins come without personal machine paths and run standalone.
+
+A shared bilingual HTML overview page for GitHub Pages will follow under [docs/](docs/README.md). All releases and version updates for both plugins are tracked in [CHANGELOG.md](CHANGELOG.md). The whole package is released under the MIT License ([LICENSE](LICENSE)) and may be freely used, shared, and adapted to other AI platforms.

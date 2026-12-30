@@ -1,0 +1,27 @@
+# macOS / Windows / Editor
+.DS_Store
+._*
+.Spotlight-V100
+.Trashes
+Thumbs.db
+.vscode/
+.idea/
+*.swp
+*.swo
+
+# Secrets & lokale Umgebung
+.env
+.env*
+*.pem
+*.key
+*.secret
+id_rsa
+id_ed25519
+
+# Temporäre Dateien, Backups & Logs
+*.log
+*.tmp
+*.bak
+*.bak-*
+tmp/
+temp/

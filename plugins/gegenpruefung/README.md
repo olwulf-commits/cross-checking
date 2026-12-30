@@ -1,0 +1,22 @@
+# Gegenprüfung (Neon Medium)
+
+Dieses Plugin setzt vor der Fertigmeldung einen unabhängigen, nur lesenden Zweitprüfer auf Gemini 4 Neon (Medium) an. Leitgedanke: „Erzählt mir nichts“ — jede Aussage, Einstellung, Zahl und Codezeile muss gegen die Originalquelle oder die Anforderung belegt sein.
+
+Ein separater Agent entwickelt unabhängig mehrere offene Fragen und Gegenfragen zu Auftrag und genannten Originalen, beantwortet sie mit Belegen und kennzeichnet offene Punkte. Der Hauptagent testet relevante Fragen selbst und führt beide Spuren zusammen. Bei Kleinstschritten läuft die Prüfung nur auf ausdrücklichen Wunsch.
+
+## Einsatzbereiche und Arbeitsweise
+
+Die 2-Spuren-Gegenprüfung lässt sich universell für wirklich alles einsetzen: Texte, Artikel, Recherchen, Videos, Musik, Sprache, Usability, Konfigurationen, Pläne, Skills, Plugins, Code und allgemeine Alltagsthemen.
+
+Am besten wirkt das Plugin im gegenseitigen Arbeiten: Gib beim Start gern eigene Schwerpunkte mit (etwa Logik, Zusammenhänge, Sinn oder Zielerfüllung). Wichtige Nebenbefunde am Material werden getrennt vom Haupturteil mitgenannt, damit auch Themen ins Blickfeld rücken, an die man vorher noch nicht gedacht hat.
+
+## Die 4 Prüfschritte in Spur A
+
+1. Einzelprüfung Stück für Stück: Jede Aussage, Einstellung oder Bedingung einzeln gegen das Original prüfen, mit harter Belegpflicht vor jedem „bestanden“ und lückenloser Abdeckungszeile.
+2. Beleg- und Scheintest-Prüfung: Behauptete Läufe am Rohprotokoll messen und Test-Sollwerte selbst aus der Anforderung nachrechnen.
+3. Weg-Prüfung: Vorversuche, Kopiervorlagen und ungeprüfte Annahmen aus der Rohspur mit dem Ergebnis abgleichen.
+4. Gegenstandpunkt, Grenzen und Gesamturteil: Zu jeder wesentlichen Prüffrage eine unabhängige Gegenfrage in Ich-Form innerhalb des erteilten Auftrags stellen und ein klares Urteil (`ABGENOMMEN`, `ABGELEHNT` oder `OFFEN`) fällen.
+
+## Verwaltung im Alltag
+
+Das Plugin steht nach der Ablage im globalen Plugin-Ordner eigenständig und ohne weitere Einrichtung bereit (Standardlauf im Neon-Medium-Swarm mit Prompt-Sperre; Subagent `gegenpruefer` ohne Shell- und Datei-Schreibrechte, übrige Werkzeuge per Prompt gesperrt). Du kannst es jederzeit im Bereich Customizations unter [gegenpruefung](customization://gegenpruefung) ansehen, aktivieren oder abschalten (Link funktioniert direkt in Google Antigravity, nicht im Webbrowser auf GitHub).

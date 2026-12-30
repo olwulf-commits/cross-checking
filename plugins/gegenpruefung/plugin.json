@@ -1,0 +1,14 @@
+{
+  "name": "gegenpruefung",
+  "displayName": "Gegenprüfung (Neon Medium)",
+  "version": "1.0.0",
+  "description": "Unabhängige Belegprüfung auf Neon Medium und eigenständige Fragen und Gegenfragen für substanzielle Ergebnisse aller Formate, etwa Code, Text, Video, Musik, Sprache und Usability.",
+  "author": {
+    "name": "Olaf Wulf"
+  },
+  "suggestedPrompts": [
+    "Prüfe dieses Ergebnis unabhängig mit Gegenprüfung auf Neon Medium, ob jede Behauptung und jeder Randfall am Original belegt ist.",
+    "Lass diesen Text samt Quellen mit Gegenprüfung auf Neon Medium gegenprüfen, ob Zahlen, Zitate und Aussagen ohne Ausschmückung stimmen.",
+    "Prüfe diese Konfiguration oder Code-Änderung mit Gegenprüfung auf Neon Medium auf Lücken, Scheintests und Reste aus Vorversuchen."
+  ]
+}

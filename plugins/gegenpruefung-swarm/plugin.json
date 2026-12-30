@@ -1,0 +1,14 @@
+{
+  "name": "gegenpruefung-swarm",
+  "displayName": "Gegenprüfung Swarm (ABCD)",
+  "version": "1.0.0",
+  "description": "Unabhängiger ABCD-Prüfstand im Swarm mit 4 getrennten Prüfern (Belege auf Neon Medium, Code/Technik auf Carbon High, SEO/Usability/KI auf Hydrogen XHigh, reine Fragen & Gegenfragen ohne Antworten auf Carbon High).",
+  "author": {
+    "name": "Olaf Wulf"
+  },
+  "suggestedPrompts": [
+    "Prüfe diesen Plan oder Artikel mit /gegenpruefung-swarm über alle 4 ABCD-Spuren auf Belege, Technik, SEO/KI-Verlinkung und offene Gegenfragen.",
+    "Lass diese Website-Änderung durch den ABCD-Swarm prüfen: Fakten, Code-Risiken, Search Console/Duplicate Content/KI-Lesbarkeit und kritische Fragen ohne eigene Antworten.",
+    "Prüfe dieses Ergebnis unabhängig mit /gegenpruefung-swarm und beantworte die kritischen Fragen aus Spur D direkt am Original."
+  ]
+}
