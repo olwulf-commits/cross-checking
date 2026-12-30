@@ -6,6 +6,12 @@ Every change updates the version number in the affected `plugin.json` (Semantic 
 Alle wichtigen Änderungen an diesem Repository und beiden Plugins werden hier festgehalten.
 Bei jeder Änderung wird die Versionsnummer in der jeweiligen `plugin.json` erhöht (Semantic Versioning: `MAJOR.MINOR.PATCH`) und hier dokumentiert.
 
+## [1.1.0] - 2026-12-30
+
+### Added / Changed — Hinzugefügt / Geändert
+- **`gegenpruefung` (`1.1.0`) & `gegenpruefung-swarm` (`1.1.0`)**: Mandatory "Side findings / Nebenbefunde (Blick über den Tellerrand)" output block in every review report (explicitly `Keine Nebenbefunde.` if none were found), kept strictly separate from the main verdict.
+- **Automatic side plan / Automatischer Nebenplan**: For on-topic side findings, the coordinator decides whether to propose including them right away or at the end after the main task. When side findings do not directly fit the current task, the coordinator lists them briefly for later and writes them directly into a dedicated side-plan file in the user's configured plans folder (never inside the project repository, no secrets, no unsolicited implementation). Reviewers themselves remain strictly read-only.
+
 ## [1.0.0] - 2026-12-30
 
 ### Added / Hinzugefügt

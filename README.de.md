@@ -8,7 +8,7 @@ Ein KI-Entwurf liest sich oft rund, auch wenn irgendwo eine Zahl verrutscht, ein
 
 Die Plugins entfalten ihren echten Wert, wenn du beim Thema bleibst und selbst mitdenkst. Gibst du beim Start eigene Schwerpunkte mit — etwa Logik, Zusammenhänge, Sinn, Zielerfüllung, SEO oder mögliche Schwächen —, bleibst du aktiv in der Verantwortung und behältst die Kontrolle.
 
-Gleichzeitig liefern die Prüfer nicht nur Antworten auf deine konkrete Frage. Über ihre getrennten Blickwinkel, offene Gegenfragen und bewusst ausgewiesene Nebenbefunde helfen sie dir, über den Tellerrand zu schauen. So kommen Themenbereiche und Risiken auf den Tisch, an die man vorher vielleicht noch gar nicht gedacht hat — sauber getrennt vom eigentlichen Prüfurteil.
+Gleichzeitig liefern die Prüfer nicht nur Antworten auf deine konkrete Frage. Über ihre getrennten Blickwinkel, offene Gegenfragen und immer ausgewiesene Nebenbefunde helfen sie dir, über den Tellerrand zu schauen. Passen einzelne Nebenbefunde nicht direkt zum aktuellen Thema, werden sie für später genannt und direkt in eine eigene Nebenplan-Datei geschrieben — sauber getrennt vom eigentlichen Prüfurteil, ohne vom Hauptauftrag abzulenken.
 
 ## Welches Plugin passt zu welcher Aufgabe?
 
@@ -23,12 +23,12 @@ Beide Plugins haben eine klare Rolle, damit du je nach Aufgabe das passende Werk
 | Start | `/gegenpruefung` | `/gegenpruefung-swarm` oder Custom Agent `gegenpruefung-swarm` |
 | Prüfspuren | Spur A (Belege, Neon Medium), Spur B (allgemeine Fragen, Neon Low) | Spur A (Belege, Neon Medium), Spur B (Code & Risiken, Carbon High), Spur C (SEO, Search Console, Usability & KI-Sichtbarkeit, Hydrogen XHigh), Spur D (mind. 5 Fragen + 2 Gegenfragen ohne Antworten, Carbon High) |
 | Verbrauch | Sparsam | Spürbar mehr Zeit und Kontingent |
-| Version | `1.0.0` | `1.0.0` |
+| Version | `1.1.0` | `1.1.0` |
 | Details | [plugins/gegenpruefung](plugins/gegenpruefung/README.md) | [plugins/gegenpruefung-swarm](plugins/gegenpruefung-swarm/README.md) |
 
 ## Alltagssprache, Nebenbefunde und die Spuren C und D
 
-Beide Plugins sind nicht nur für Entwickler gedacht, sondern für alle, die KI-Ergebnisse verlässlich verstehen und prüfen möchten. Jede Rückmeldung beginnt mit einem klaren Gesamturteil (`ABGENOMMEN`, `ABGELEHNT` oder `OFFEN`), zeigt danach einzelne Funde mit genauer Stelle, nennt wichtige Nebenbefunde getrennt vom Haupturteil und bündelt zum Schluss alles, was bereits stimmt.
+Beide Plugins sind nicht nur für Entwickler gedacht, sondern für alle, die KI-Ergebnisse verlässlich verstehen und prüfen möchten. Jede Rückmeldung beginnt mit einem klaren Gesamturteil (`ABGENOMMEN`, `ABGELEHNT` oder `OFFEN`), zeigt danach einzelne Funde mit genauer Stelle, nennt immer den Block „Nebenbefunde“ getrennt vom Haupturteil (themenfremde Funde landen zusätzlich direkt in einem eigenen Nebenplan) und bündelt zum Schluss alles, was bereits stimmt.
 
 In `gegenpruefung-swarm` decken Spur C und Spur D Bereiche ab, die im Alltag leicht durchrutschen. Bei Website- und Content-Themen schaut Spur C auf SEO, Google Search Console, doppelte Inhalte (Duplicate Content und Themen-Kannibalisierung), Usability und KI-Lesbarkeit. Das Ziel dabei ist klar: Seiten so aufbauen, dass KI-Systeme auf die Quelle verlinken, statt den Inhalt nur still als Rohdaten abzugreifen.
 
@@ -66,6 +66,6 @@ Eigene Portierungen lassen sich später übersichtlich neben `plugins/` ablegen,
 
 ## Schutzgrenzen und Lizenz
 
-Alle Prüfer lesen nur mit und verändern keine Dateien. In Swarm-Läufen hält eine klare Prompt-Sperre diese Grenze ein; der Koordinator lässt Produktivdateien unangetastet und legt höchstens geschwärzte temporäre Auszüge außerhalb des Projektordners an. Geheimnisse wie `.env`-Dateien, lokale Secrets-Ordner, SSH-Schlüssel, Tokens oder Passwörter bleiben unangetastet und werden nicht ausgegeben. Beide Plugins kommen ohne persönliche Rechnerpfade aus und laufen eigenständig.
+Alle Prüfer lesen nur mit und verändern keine Dateien. In Swarm-Läufen hält eine klare Prompt-Sperre diese Grenze ein; der Koordinator lässt Produktivdateien unangetastet und legt höchstens geschwärzte temporäre Auszüge oder bei themenfremden Nebenbefunden eine eigene Nebenplan-Datei im vorgesehenen Plan-Ordner an. Geheimnisse wie `.env`-Dateien, lokale Secrets-Ordner, SSH-Schlüssel, Tokens oder Passwörter bleiben unangetastet und werden nicht ausgegeben. Beide Plugins kommen ohne persönliche Rechnerpfade aus und laufen eigenständig.
 
 Im Ordner [docs/](docs/README.md) entsteht später eine gemeinsame zweisprachige HTML-Übersichtsseite für GitHub Pages. Alle Änderungen und Versionssprünge beider Plugins stehen im [CHANGELOG.md](CHANGELOG.md). Das gesamte Paket steht unter der MIT-Lizenz ([LICENSE](LICENSE)) und darf frei genutzt, geteilt und an andere KI-Instanzen angepasst werden.

@@ -5,7 +5,7 @@ Dieses eigenständige Antigravity-Plugin startet **vier unabhängige, rein lesen
 ## Wann lohnt sich dieses Plugin?
 
 - Besonders stark als gründlicher **4er-Prüfstand** für Webentwicklung, Website-Projekte, Web-Pläne und Online-Redaktion (bei Themen ohne Web-Bezug blendet Spur C den SEO-Teil sauber aus).
-- **Gegenseitiges Arbeiten & Nebenbefunde:** Gib beim Start gern eigene Schwerpunkte mit (z. B. Logik, Sinn, Zielerfüllung, SEO oder Schwächen). Wichtige Nebenbefunde werden am Ende separat genannt, damit man über den Tellerrand schauen kann.
+- **Gegenseitiges Arbeiten, Nebenbefunde & Nebenplan:** Gib beim Start gern eigene Schwerpunkte mit (z. B. Logik, Sinn, Zielerfüllung, SEO oder Schwächen). Nebenbefunde werden in jeder Prüfung verpflichtend ausgegeben (sauber getrennt vom Haupturteil); passen sie nicht direkt zum aktuellen Thema, werden sie für später genannt und vom Koordinator direkt in eine eigene Nebenplan-Datei geschrieben.
 - **Hinweis zum Verbrauch:** Vier parallele Prüfer auf großen Modellen verbrauchen spürbar mehr Kontingent und Zeit als eine einfache 2er-Prüfung. Für schnelle Alltagschecks zu beliebigen Themen empfiehlt sich weiterhin ein schlanker 2-Spuren-Prüfer.
 
 ## So startest du die Prüfung

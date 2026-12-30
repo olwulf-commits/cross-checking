@@ -8,7 +8,7 @@ An AI draft often reads smoothly even when a number slipped, an edge case is mis
 
 These plugins shine when you stay actively engaged with the topic. Naming your own focus areas up front — such as logic, consistency, purpose, whether the goal is actually met, SEO, or weak spots — keeps you in the driver's seat and sharpens control.
 
-At the same time, the reviewers do not stop at answering your narrow prompt. Through separate angles, unanswered counter-questions, and clearly separated side findings, they help you look beyond the immediate task. That brings overlooked areas and risks onto the table early, without blurring the main verdict.
+At the same time, the reviewers do not stop at answering your narrow prompt. Through separate angles, unanswered counter-questions, and a mandatory side-findings section, they help you look beyond the immediate task. When side findings do not directly belong to the current topic, they are noted for later and written straight into a separate side-plan file — keeping the main verdict clean and the current task focused.
 
 ## Which plugin fits which job?
 
@@ -23,12 +23,12 @@ Both plugins have a clear role so you can pick the right tool for the task at ha
 | How to start | `/gegenpruefung` | `/gegenpruefung-swarm` or custom agent `gegenpruefung-swarm` |
 | Review tracks | Track A (evidence, Neon Medium), Track B (general questions, Neon Low) | Track A (evidence, Neon Medium), Track B (code & risks, Carbon High), Track C (SEO, Search Console, usability & AI citation readiness, Hydrogen XHigh), Track D (at least 5 questions + 2 counter-questions without answers, Carbon High) |
 | Resource usage | Light | Noticeably more time and quota |
-| Version | `1.0.0` | `1.0.0` |
+| Version | `1.1.0` | `1.1.0` |
 | Details | [plugins/gegenpruefung](plugins/gegenpruefung/README.md) | [plugins/gegenpruefung-swarm](plugins/gegenpruefung-swarm/README.md) |
 
 ## Plain language, side findings, and Tracks C and D
 
-Both plugins are made not just for developers, but for anyone who wants to truly understand and verify AI output. Every review opens with a clear overall verdict (`ABGENOMMEN`, `ABGELEHNT`, or `OFFEN`), lists individual findings with exact file and line locations, highlights notable side findings separately from the main verdict, and wraps up by grouping everything that already checks out.
+Both plugins are made not just for developers, but for anyone who wants to truly understand and verify AI output. Every review opens with a clear overall verdict (`ABGENOMMEN`, `ABGELEHNT`, or `OFFEN`), lists individual findings with exact file and line locations, always includes a separate "Side findings" block (writing off-topic items directly into a dedicated side plan for later), and wraps up by grouping everything that already checks out.
 
 Inside `gegenpruefung-swarm`, Track C and Track D look out for things that easily slip past everyday reviews. On web and content work, Track C checks SEO, Google Search Console signals, duplicate content and topic cannibalization, usability, and AI readability. The goal is simple: structure pages so AI systems link back to the source instead of quietly pulling raw facts without sending readers.
 
@@ -66,6 +66,6 @@ Community ports can later live neatly alongside `plugins/`, for example under `v
 
 ## Safety boundaries and license
 
-All reviewers only read along and do not modify files. In Swarm runs, a clear prompt boundary keeps this line; the coordinator leaves production files untouched and at most writes redacted temporary extracts outside the project folder. Secrets such as `.env` files, local secret folders, SSH keys, tokens, or passwords stay untouched and are never printed. Both plugins come without personal machine paths and run standalone.
+All reviewers only read along and do not modify files. In Swarm runs, a clear prompt boundary keeps this line; the coordinator leaves production files untouched and at most writes redacted temporary extracts or a dedicated side-plan file in the user's configured plans folder for off-topic side findings. Secrets such as `.env` files, local secret folders, SSH keys, tokens, or passwords stay untouched and are never printed. Both plugins come without personal machine paths and run standalone.
 
 A shared bilingual HTML overview page for GitHub Pages will follow under [docs/](docs/README.md). All releases and version updates for both plugins are tracked in [CHANGELOG.md](CHANGELOG.md). The whole package is released under the MIT License ([LICENSE](LICENSE)) and may be freely used, shared, and adapted to other AI platforms.

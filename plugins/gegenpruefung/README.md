@@ -8,7 +8,7 @@ Ein separater Agent entwickelt unabhängig mehrere offene Fragen und Gegenfragen
 
 Die 2-Spuren-Gegenprüfung lässt sich universell für wirklich alles einsetzen: Texte, Artikel, Recherchen, Videos, Musik, Sprache, Usability, Konfigurationen, Pläne, Skills, Plugins, Code und allgemeine Alltagsthemen.
 
-Am besten wirkt das Plugin im gegenseitigen Arbeiten: Gib beim Start gern eigene Schwerpunkte mit (etwa Logik, Zusammenhänge, Sinn oder Zielerfüllung). Wichtige Nebenbefunde am Material werden getrennt vom Haupturteil mitgenannt, damit auch Themen ins Blickfeld rücken, an die man vorher noch nicht gedacht hat.
+Am besten wirkt das Plugin im gegenseitigen Arbeiten: Gib beim Start gern eigene Schwerpunkte mit (etwa Logik, Zusammenhänge, Sinn oder Zielerfüllung). Nebenbefunde am Material werden in jeder Prüfung verpflichtend getrennt vom Haupturteil ausgegeben; passen sie nicht direkt zum aktuellen Thema, werden sie für später genannt und direkt in eine eigene Nebenplan-Datei geschrieben.
 
 ## Die 4 Prüfschritte in Spur A
 
