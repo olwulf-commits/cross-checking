@@ -1,6 +1,7 @@
-English | [Deutsch](README.de.md)
-
 # Cross-Checking Plugins (2-Track & 4-Track ABCD Swarm)
+
+> [!NOTE]
+> Sprache / Language: English (active) | **[Zur deutschen Version wechseln (README.de.md)](README.de.md)**
 
 An AI draft often reads smoothly even when a number slipped, an edge case is missing, or a test checks too little. That is where these two standalone review plugins help. They are not an autopilot for rubber-stamping results, but a tool for genuine back-and-forth work between human and AI. Both run happily side by side and can be switched on or off individually at any time.
 

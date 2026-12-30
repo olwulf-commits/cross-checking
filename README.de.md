@@ -1,6 +1,7 @@
-[English](README.md) | Deutsch
-
 # Gegenprüfung-Plugins (2-Spuren & 4-Spuren ABCD-Swarm)
+
+> [!NOTE]
+> Sprache / Language: **[Switch to English version (README.md)](README.md)** | Deutsch (aktiv)
 
 Ein KI-Entwurf liest sich oft rund, auch wenn irgendwo eine Zahl verrutscht, ein Randfall fehlt oder ein Test zu wenig prüft. Genau hier helfen diese beiden eigenständigen Prüf-Plugins weiter. Sie sind kein Autopilot zum blinden Abnicken, sondern ein Werkzeug für echtes gegenseitiges Arbeiten zwischen Mensch und KI. Beide laufen problemlos nebeneinander und lassen sich jederzeit einzeln ein- oder ausschalten.
 
