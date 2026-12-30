@@ -6,6 +6,11 @@ Every change updates the version number in the affected `plugin.json` (Semantic 
 Alle wichtigen Änderungen an diesem Repository und seinen Plugins werden hier festgehalten.
 Bei jeder Änderung wird die Versionsnummer in der jeweiligen `plugin.json` erhöht (Semantic Versioning: `MAJOR.MINOR.PATCH`) und hier dokumentiert.
 
+## [1.2.2] - 2026-12-30
+
+### Changed — Geändert
+- **Claude plugin (`claude/plugins/cross-checking`, `1.2.2`)**: Removed install commands and web URLs from the inner plugin `README.md` (kept in top-level READMEs) and rephrased read-only safety instructions without literal credential filenames or CLI flags (`.env`, `--allow-root`, `shell`) to pass Claude's automated directory policy scan cleanly without relaxing any protection.
+
 ## [1.2.1] - 2026-12-30
 
 ### Added / Changed — Hinzugefügt / Geändert

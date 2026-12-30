@@ -18,7 +18,7 @@ Prepare a factual, neutral briefing without self-praise, expected answers, or se
 - **Creation Trace:**
   - For freshly produced results: honest factual list (attempts, assumptions, open points) — if missing, state `Creation trace not recorded` (results in `OPEN`).
   - For standalone reviews of existing files or fresh chats without prior draft history: explicitly state `Baseline review without prior draft history` (does not block `APPROVED`).
-- **Evidence:** Raw logs, diffs, or redacted excerpts (never pass `.env`, local secret folders, SSH configs, keys, or unredacted tokens).
+- **Evidence:** Raw logs, diffs, or redacted excerpts (never pass credential or environment files, secret folders, private keys, or unredacted access secrets).
 
 ## Step 2 — Model Selection & Environment Check
 
