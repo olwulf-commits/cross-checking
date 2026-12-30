@@ -1,7 +1,8 @@
 {
   "name": "cross-checking",
   "description": "Independent read-only AI cross-checking in 2 tracks (all topics) or 4 ABCD tracks (evidence, code/risks, SEO/usability/AI visibility, unanswered counter-questions) with mandatory side findings.",
-  "version": "1.2.2",
+  "version": "1.2.3",
+  "license": "MIT",
   "icon": ".claude-plugin/icon.png",
   "privacyPolicyUrl": "https://github.com/olwulf-commits/cross-checking/blob/main/PRIVACY.en.md",
   "author": {

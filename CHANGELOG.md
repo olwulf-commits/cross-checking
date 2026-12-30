@@ -6,6 +6,11 @@ Every change updates the version number in the affected `plugin.json` (Semantic 
 Alle wichtigen Änderungen an diesem Repository und seinen Plugins werden hier festgehalten.
 Bei jeder Änderung wird die Versionsnummer in der jeweiligen `plugin.json` erhöht (Semantic Versioning: `MAJOR.MINOR.PATCH`) und hier dokumentiert.
 
+## [1.2.3] - 2026-12-30
+
+### Changed — Geändert
+- **Claude plugin (`claude/plugins/cross-checking`, `1.2.3`)**: Added explicit `"license": "MIT"` field in `.claude-plugin/plugin.json`.
+
 ## [1.2.2] - 2026-12-30
 
 ### Changed — Geändert
