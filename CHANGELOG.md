@@ -6,6 +6,12 @@ Every change updates the version number in the affected `plugin.json` (Semantic 
 Alle wichtigen Änderungen an diesem Repository und seinen Plugins werden hier festgehalten.
 Bei jeder Änderung wird die Versionsnummer in der jeweiligen `plugin.json` erhöht (Semantic Versioning: `MAJOR.MINOR.PATCH`) und hier dokumentiert.
 
+## [1.2.1] - 2026-12-30
+
+### Added / Changed — Hinzugefügt / Geändert
+- **Claude plugin (`claude/plugins/cross-checking`, `1.2.1`)**: Moved plugin icon to `.claude-plugin/icon.png` and updated `plugin.json` (`"icon": ".claude-plugin/icon.png"`) to match the Claude plugin directory's recommended icon location without warnings.
+- **Antigravity plugins (`gegenpruefung` & `gegenpruefung-swarm`, `1.2.1`)**: Added matching plugin logo (`assets/logo.png` + `"logo": "assets/logo.png"` in `plugin.json`).
+
 ## [1.2.0] - 2026-12-30
 
 ### Added / Hinzugefügt

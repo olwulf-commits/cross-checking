@@ -24,7 +24,7 @@ Both plugins have a clear role so you can pick the right tool for the task at ha
 | How to start | `/gegenpruefung` | `/gegenpruefung-swarm` or custom agent `gegenpruefung-swarm` |
 | Review tracks | Track A (evidence, Neon Medium), Track B (general questions, Neon Low) | Track A (evidence, Neon Medium), Track B (code & risks, Carbon High), Track C (SEO, Search Console, usability & AI citation readiness, Hydrogen XHigh), Track D (at least 5 questions + 2 counter-questions without answers, Carbon High) |
 | Resource usage | Light | Noticeably more time and quota |
-| Version | `1.2.0` | `1.2.0` |
+| Version | `1.2.1` | `1.2.1` |
 | Details | [plugins/gegenpruefung](plugins/gegenpruefung/README.md) | [plugins/gegenpruefung-swarm](plugins/gegenpruefung-swarm/README.md) |
 
 ## Plain language, side findings, and Tracks C and D

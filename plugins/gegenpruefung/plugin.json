@@ -1,7 +1,8 @@
 {
   "name": "gegenpruefung",
   "displayName": "Gegenprüfung (Neon Medium)",
-  "version": "1.2.0",
+  "version": "1.2.1",
+  "logo": "assets/logo.png",
   "description": "Unabhängige Belegprüfung auf Neon Medium und eigenständige Fragen und Gegenfragen für substanzielle Ergebnisse aller Formate, etwa Code, Text, Video, Musik, Sprache und Usability.",
   "author": {
     "name": "Olaf Wulf"
