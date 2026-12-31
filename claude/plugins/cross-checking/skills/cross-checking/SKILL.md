@@ -1,9 +1,9 @@
 ---
 name: cross-checking
-description: Independent 2-track read-only cross-checking for any format (text, plans, configs, code, workflows, docs). Runs Track A (evidence & original fidelity) and Track B (open questions & counter-questions) separately, plus mandatory side findings and automatic side-plan separation.
+description: Independent 2-track cross-checking for any format (text, plans, configs, code, workflows, docs). Runs two strictly read-only review subagents (Track A evidence, Track B open questions), verifies findings locally, and writes out-of-scope side findings to a separate local side-plan file (or chat block).
 ---
 
-# Cross-Checking (2-Track Read-Only Review)
+# Cross-Checking (2-Track Review with Read-Only Subagents)
 
 Use this skill for independent quality cross-checking across any topic or format: texts, plans, configs, code, documentation, workflows, or media specifications. It is not an autopilot for rubber-stamping results, but a tool for genuine human-in-the-loop work.
 

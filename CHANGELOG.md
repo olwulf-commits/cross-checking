@@ -6,6 +6,11 @@ Every change updates the version number in the affected `plugin.json` (Semantic 
 Alle wichtigen Änderungen an diesem Repository und seinen Plugins werden hier festgehalten.
 Bei jeder Änderung wird die Versionsnummer in der jeweiligen `plugin.json` erhöht (Semantic Versioning: `MAJOR.MINOR.PATCH`) und hier dokumentiert.
 
+## [1.2.4] - 2026-12-31
+
+### Changed — Geändert
+- **Claude plugin (`claude/plugins/cross-checking`, `1.2.4`)**: Aligned `plugin.json`, `.claude-plugin/marketplace.json`, inner `README.md`, and both Claude `SKILL.md` files so the listing accurately distinguishes the five strictly read-only subagents from the main assistant's local validation checks, temporary redacted evidence extracts, and separate local side-plan file writes (fixes Claude directory policy finding "Listing says less than the product does") and expanded search keywords.
+
 ## [1.2.3] - 2026-12-30
 
 ### Changed — Geändert

@@ -1,9 +1,9 @@
 ---
 name: cross-checking-abcd
-description: Independent 4-track ABCD read-only cross-checking tailored for web development, websites, web plans, and online publishing. Runs Track A (evidence), Track B (code & risks), Track C (SEO, Search Console, duplicate content, usability & AI citation visibility), and Track D (at least 5 open questions + 2 fundamental counter-questions without answers), plus mandatory side findings and automatic side-plan separation.
+description: Independent 4-track ABCD cross-checking tailored for web development, websites, web plans, and online publishing. Runs four strictly read-only review subagents (A evidence, B code & risks, C SEO/Search Console/duplicate content/usability/AI visibility, D 5+2 unanswered questions), runs local validation checks, and writes out-of-scope side findings to a separate local side-plan file (or chat block).
 ---
 
-# Cross-Checking ABCD (4-Track Read-Only Review Bench)
+# Cross-Checking ABCD (4-Track Review Bench with Read-Only Subagents)
 
 Use this skill for high-stakes web development, websites, web plans, online publishing, plugins, and complex deliverables where four distinct specialist perspectives pay off. It is designed for active back-and-forth work between human and AI — not blind approval.
 

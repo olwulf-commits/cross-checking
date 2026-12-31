@@ -1,6 +1,6 @@
 {
   "name": "cross-checking",
-  "description": "Independent AI cross-checking plugin (2-track & 4-track ABCD) for human-in-the-loop quality review",
+  "description": "AI cross-checking plugin (2-track & 4-track ABCD) with read-only review subagents, local validation checks, and separate local side-plan file output",
   "owner": {
     "name": "Olaf Wulf"
   },
@@ -8,7 +8,7 @@
     {
       "name": "cross-checking",
       "source": "./claude/plugins/cross-checking",
-      "description": "Independent read-only 2-track and 4-track ABCD cross-checking with unanswered counter-questions and automatic side-finding separation"
+      "description": "2-track (all topics) and 4-track ABCD AI cross-checking with five strictly read-only subagents; the main assistant runs local validation checks and writes out-of-scope side findings to a separate local side-plan file (or chat block) and redacted extracts to a temporary folder"
     }
   ]
 }
