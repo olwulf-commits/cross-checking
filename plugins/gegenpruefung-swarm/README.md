@@ -16,10 +16,12 @@ Dieses eigenständige Antigravity-Plugin startet **vier unabhängige, rein lesen
 
 ## Die 4 unabhängigen Spuren (A, B, C, D)
 
+Vor dem Start liefert der Koordinator in **Schritt 0** eine echte Aufrufer- und Betroffenheitsliste (bei Code, CSS, Templates oder Configs) samt deterministischen Vor-Checks. Alle vier Spuren nutzen eine einheitliche **4-Stufen-Befundskala** (`Blocker` und `Mangel` führen zu `ABGELEHNT`, fehlende Pflichtbelege zu `OFFEN`; reine `Hinweise` und sauber benannte `Prüfgrenzen / nicht im Material` blockieren `ABGENOMMEN` nicht). Nachprüfungen laufen gezielt als **Delta-Runde** über geänderte Stellen und direkte Schnittstellen.
+
 1. **Spur A — Belege & Originaltreue (`gemini-4-neon-medium`):** Prüft Fakten, Zahlen, Pfade, Zitate, Regeln und Scheintests Stück für Stück gegen Auftrag und Originaldateien.
-2. **Spur B — Code, Technik, Logik & Risiken (`gemini-4-carbon-high`):** Stellt unabhängige Fragen zu Code, Randfällen, Fehlerpfaden, Sicherheit und Datenintegrität und beantwortet jede Frage mit konkreter Fundstelle.
+2. **Spur B — Code, Technik, Logik & Risiken (`gemini-4-carbon-high`):** Stellt unabhängige Fragen zu Code, Randfällen, Fehlerpfaden, Sicherheit, Datenintegrität sowie Auswirkungen auf andere Dateien/Bereiche und beantwortet jede Frage mit konkreter Fundstelle.
 3. **Spur C — SEO, Search Console, Usability & KI-Sichtbarkeit (`gemini-4-hydrogen-xhigh`):** Prüft Verständlichkeit, Nutzerwirkung, Suchmaschinen-Struktur, doppelte Inhalte (Duplicate Content / Themen-Kannibalisierung) sowie KI-Lesbarkeit und Verlinkungs-Anreize (damit KI-Systeme auf die Quelle verlinken statt nur Daten abzugreifen). Bei rein lokalen Skripten ohne Website-Bezug konzentriert sich Spur C auf Nutzersicht und Alternativen.
-4. **Spur D — Reine Fragen & Gegenfragen ohne Antworten (`gemini-4-carbon-high`):** Beantwortet nichts selbst, sondern liefert mindestens 5 scharfe offene Fragen plus mindestens 2 grundlegende Gegenfragen, die den Inhalt und seine Grundannahmen in Frage stellen. Der Koordinator prüft diese Fragen anschließend selbst am Original.
+4. **Spur D — Reine Fragen & Gegenfragen ohne Antworten (`gemini-4-carbon-high`):** Beantwortet nichts selbst, sondern liefert mindestens 3 (bei großen Vorhaben 5) scharfe offene Fragen plus mindestens 2 grundlegende Gegenfragen, die den Inhalt und seine Grundannahmen in Frage stellen. Der Koordinator prüft diese Fragen anschließend selbst am Original.
 
 ## Schutzgrenzen
 

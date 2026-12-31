@@ -1,7 +1,7 @@
 {
   "name": "gegenpruefung-swarm",
   "displayName": "Gegenprüfung Swarm (ABCD)",
-  "version": "1.2.1",
+  "version": "1.3.0",
   "logo": "assets/logo.png",
   "description": "Unabhängiger ABCD-Prüfstand im Swarm mit 4 getrennten Prüfern (Belege auf Neon Medium, Code/Technik auf Carbon High, SEO/Usability/KI auf Hydrogen XHigh, reine Fragen & Gegenfragen ohne Antworten auf Carbon High).",
   "author": {

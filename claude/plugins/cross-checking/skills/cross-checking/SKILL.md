@@ -7,7 +7,15 @@ description: Independent 2-track cross-checking for any format (text, plans, con
 
 Use this skill for independent quality cross-checking across any topic or format: texts, plans, configs, code, documentation, workflows, or media specifications. It is not an autopilot for rubber-stamping results, but a tool for genuine human-in-the-loop work.
 
-Respond in the same language as the user's request (German or English). Existing local project and storage rules continue to apply.
+Respond in the same language as the user's request (German or English). Existing local project and storage rules continue to apply. Recommended dosing: use `planpass-check` for fast 4-question checks, this 2-track `cross-checking` for standard substantial deliverables, and `cross-checking-abcd` once before release on complex/web work. For follow-up reviews (Round 2), run a focused **delta re-check** covering only fixed blockers/defects and their direct interfaces.
+
+**Mandatory 4-Level Severity Scale:** `Blocker` (functional/security/legal/threshold break -> `REJECTED`), `Defect` (`Mangel`, clear requirement/logic/factual error -> `REJECTED`), `Note` (`Hinweis`, minor uncritical variance within limits -> does NOT block `APPROVED`), `Review Limit / not in material` (`Prüfgrenze`, external data or non-executable check -> does NOT block `APPROVED` if no mandatory proof is missing).
+
+## Step 0 — Deterministic Pre-Checks & Impact Caller List (Before Spawning Reviewers)
+
+Before launching read-only reviewers, the coordinator gathers hard facts for the briefing so reviewers never have to guess:
+- **Impact & Caller List (for code, CSS, templates, configs, plugins):** Run a quick project-wide search (`Grep`/`Glob`) to list which other files, templates, pages, plugins, or cross-cutting areas (SEO, mobile, print, tracking, security) reference modified functions, classes, or keys, and include that list in the briefing.
+- **Measurable Pre-Checks:** Capture syntax checks, SHA256 hashes, contrast math, link/sitemap checks, or unit-test outputs as raw evidence files in the temporary folder (never inside the project repository).
 
 ## Step 1 — Prepare a Neutral Briefing
 
@@ -18,7 +26,7 @@ Prepare a factual, neutral briefing without self-praise, expected answers, or se
 - **Creation Trace:**
   - For freshly produced results: honest factual list (attempts, assumptions, open points) — if missing, state `Creation trace not recorded` (results in `OPEN`).
   - For standalone reviews of existing files or fresh chats without prior draft history: explicitly state `Baseline review without prior draft history` (does not block `APPROVED`).
-- **Evidence:** Raw logs, diffs, or redacted excerpts (never pass credential or environment files, secret folders, private keys, or unredacted access secrets).
+- **Impact List (Step 0) & Evidence:** Project-wide caller/impact list (for code/CSS/config), raw logs, diffs, or redacted excerpts (never pass credential or environment files, secret folders, private keys, or unredacted access secrets).
 
 ## Step 2 — Model Selection & Environment Check
 
@@ -38,10 +46,14 @@ The bundled subagents default to `sonnet` (Track A) and `haiku` (Track B). If th
    - Track B must contain independent open questions + counter-questions, direct answers with anchors, and explicitly marked open points.
    - If a subagent fails or omits a mandatory section, re-prompt it once; if it remains incomplete, report `Review incomplete (<track>)` (forces `OPEN` or `REJECTED`).
 2. **Coordinator Verification:** Personally check critical findings from Track A and relevant questions from Track B against the originals; run suitable read-only/local verification checks where appropriate.
-3. **Structured Report (Everyday Language):**
-   - **Overall Verdict first:** `REJECTED` (`ABGELEHNT`) if at least 1 proven defect exists, `OPEN` (`OFFEN`) if no defect but at least 1 open item or incomplete track/single-context limitation, otherwise `APPROVED` (`ABGENOMMEN`). Also list the models actually used per track.
-   - **Errors & Open Points:** Individual bullet points or compact table with exact location (`file:line`) and track (A/B).
-   - **Side Findings (Looking Beyond the Core Scope — Mandatory Block):** Always include this section separated from the main verdict (if none exist, explicitly write `No side findings.` / `Keine Nebenbefunde.`).
-     - For **on-topic** side findings, decide sensibly whether to fold them in right away or propose them at the end after the main task.
-     - For **out-of-scope** side findings, mention them briefly for later AND write them directly into a dedicated side-plan file in the user's designated plan folder (following local storage rules, e.g., `<plan-dir>/side-plan-<date>-<topic>.md` or `nebenplan-<date>-<topic>.md`, never inside the project repository, without secrets and without executing them unasked) — structured self-contained with short context, affected file paths, exact locations, and clear next steps so the user can pick them up directly in a fresh side chat — and link the file in chat. If no local plan folder or filesystem write access is available (such as in Claude web or chat apps), output those out-of-scope items as a clearly separated, copy-ready side-plan block directly in chat instead of guessing a path or writing inside the repository. Reviewer subagents remain strictly read-only.
-   - **Passed Checks:** Bundle passed checks concisely by topic at the end, plus a brief next-step recommendation if `REJECTED` or `OPEN`.
+3. **Structured Report (Everyday Language, 4-Level Severity Scale):**
+   - **Overall Verdict first:**
+     - `REJECTED` (`ABGELEHNT`) if at least 1 proven `Blocker` or `Defect` (`Mangel`) exists.
+     - `OPEN` (`OFFEN`) if 0 blockers/defects exist, but at least 1 mandatory proof is missing (`open`), a track failed, or a single-context limitation applies.
+     - `APPROVED` (`ABGENOMMEN`) otherwise — pure `Notes` (`Hinweise` within all limits) and clearly labeled `Review Limits / not in material` (`Prüfgrenzen`) are reported transparently and do **not** block `APPROVED`.
+     - Always list the models actually used per track.
+   - **Blockers, Defects & Mandatory Open Points:** Individual bullet points or compact table with exact location (`file:line`), severity, and track (A/B) — cleanly separated from harmless `Notes` and `Review Limits`.
+   - **Cross-File Impact Overview (for code/CSS/templates):** Concise summary of which other files or areas are affected (from Step 0 + Tracks A/B).
+   - **Side Findings (Looking Beyond the Core Scope — Mandatory Block):** Always include this section separated from the main verdict (if none exist, explicitly write `No side findings.` / `Keine Nebenbefunde.`). Keep legacy technical debt strictly out of small tasks:
+     - For **out-of-scope or legacy** side findings, mention them briefly for later AND write them directly into a dedicated side-plan file in the user's designated plan folder (following local storage rules, e.g., `<plan-dir>/side-plan-<date>-<topic>.md` or `nebenplan-<date>-<topic>.md`, never inside the project repository, without secrets and without executing them unasked) — structured self-contained with short context, affected file paths, exact locations, and clear next steps so the user can pick them up directly in a fresh side chat — and link the file in chat. If no local plan folder or filesystem write access is available (such as in Claude web or chat apps), output those out-of-scope items as a clearly separated, copy-ready side-plan block directly in chat instead of guessing a path or writing inside the repository. Reviewer subagents remain strictly read-only.
+   - **Passed Checks:** Bundle passed checks concisely by topic at the end, plus a brief next-step recommendation (delta re-check) if `REJECTED` or `OPEN`.

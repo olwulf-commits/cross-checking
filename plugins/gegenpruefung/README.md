@@ -12,10 +12,12 @@ Am besten wirkt das Plugin im gegenseitigen Arbeiten: Gib beim Start gern eigene
 
 ## Die 4 Prüfschritte in Spur A
 
-1. Einzelprüfung Stück für Stück: Jede Aussage, Einstellung oder Bedingung einzeln gegen das Original prüfen, mit harter Belegpflicht vor jedem „bestanden“ und lückenloser Abdeckungszeile.
+Vor dem Start erstellt der Koordinator in **Schritt 0** eine echte Aufrufer- und Betroffenheitsliste (bei Code, CSS, Templates oder Configs) sowie harte Vor-Checks (z. B. Syntax, SHA256, Kontrast), damit beide Spuren echte Querverbindungen über den Tellerrand prüfen können.
+
+1. Einzelprüfung Stück für Stück: Jede Aussage, Einstellung oder Bedingung einzeln gegen das Original prüfen, mit harter Belegpflicht vor jedem „bestanden“ und lückenloser Abdeckungszeile (bei gezielten Delta-Runden über geänderte Stellen und Schnittstellen).
 2. Beleg- und Scheintest-Prüfung: Behauptete Läufe am Rohprotokoll messen und Test-Sollwerte selbst aus der Anforderung nachrechnen.
-3. Weg-Prüfung: Vorversuche, Kopiervorlagen und ungeprüfte Annahmen aus der Rohspur mit dem Ergebnis abgleichen.
-4. Gegenstandpunkt, Grenzen und Gesamturteil: Zu jeder wesentlichen Prüffrage eine unabhängige Gegenfrage in Ich-Form innerhalb des erteilten Auftrags stellen und ein klares Urteil (`ABGENOMMEN`, `ABGELEHNT` oder `OFFEN`) fällen.
+3. Weg-Prüfung: Vorversuche, Kopiervorlagen und ungeprüfte Annahmen aus der Rohspur mit dem Ergebnis abgleichen (bei reinen Bestandsprüfungen ausdrücklich als `Bestandsprüfung ohne Vorlauf` ohne Blockade).
+4. Gegenstandpunkt, Grenzen und Gesamturteil: Zu jeder wesentlichen Prüffrage eine unabhängige Gegenfrage in Ich-Form innerhalb des erteilten Auftrags stellen und ein klares Urteil nach einheitlicher **4-Stufen-Befundskala** fällen (`Blocker` und `Mangel` führen zu `ABGELEHNT`, fehlende Pflichtbelege zu `OFFEN`; reine `Hinweise` innerhalb aller Grenzen und sauber benannte `Prüfgrenzen / nicht im Material` blockieren `ABGENOMMEN` nicht).
 
 ## Verwaltung im Alltag
 

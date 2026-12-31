@@ -28,8 +28,13 @@ Break the deliverable into its smallest verifiable units and check each against 
 - **Text / Article / Research:** Check every factual claim, number, range, name, quote, and completeness claim against the original sources. Unsupported additions or distortions -> `failed` (`nicht bestanden`); unreadable source -> `open` (`offen`).
 - **Config / Plan / Skill / Plugin:** Check every path, field, permission, schema rule, and requirement. For plans, verify: (1) full coverage of the original request, (2) no unrequested additions, (3) no incidental remarks turned into requirements, (4) no missing mandatory parts.
 - **Code / Scripts:** Check functions, constants, loops, error handling, and individual conditions for falsy/null traps (`0`, `""`, `false` vs. empty), invalid inputs & exact error types, `null` vs. omitted parameters, boundary operators (`>=` vs. `>`), rounding/overflow/side-effects, quoting, and security checks.
-- **Hard gate for `passed` (`bestanden`):** Allowed only with an exact reference (`file:line` or section) AND the concrete value or short quote actually read. Without direct evidence, verdict must be `open` (`offen`).
-- **Mandatory `Coverage` (`Abdeckung`) line** right below Block 1 listing exact line ranges read per file plus `Not reviewed: ...`.
+- **Hard gate for `passed` (`bestanden`) & 4-level severity scale:** `passed` is allowed only with an exact reference (`file:line` or section) AND the concrete value or short quote actually read. Classify every finding honestly:
+  - `Blocker` (`failed`): functional, security, legal, or data-integrity bug, broken cascade/logic, or breached hard threshold.
+  - `Defect` (`failed`): clear requirement, logic, structure, or factual error.
+  - `Note` (does NOT block `APPROVED`): minor uncritical variance staying within all limits (e.g., tiny tuning adjustment within contrast threshold, minor line-number offset in a draft).
+  - `Review Limit / not in material` (does NOT block `APPROVED` if no mandatory proof is missing): external data or non-executable checks transparently marked.
+  If the briefing contains a Step-0 impact/caller list, check explicitly for cross-file side effects.
+- **Mandatory `Coverage` (`Abdeckung`) line** right below Block 1 listing exact line ranges read per file plus `Not reviewed: ...` (Exception for a focused **Delta Re-Check**: covering all changed sections and their direct interfaces suffices; unchanged parts are labeled `Delta limit / unchanged` and do not block `APPROVED`).
 
 ### Block 2 — Evidence & Fake-Test Audit
 Check every test, diff, or status claim in the briefing against raw logs/outputs. Independently recalculate key expected values and name untested edge or error paths. Claims without raw proof -> `open` (`offen`).
@@ -41,9 +46,9 @@ Check the creation trace for leftover prototype/draft artifacts, unverified assu
 1. Ask at least 2 independent counter-questions from the perspective of the person affected by an error (reader, user, operator, maintainer) and answer each with an original reference and verdict.
 2. State clear `Review Limits` (`Grenzen der Prüfung`).
 3. Give exactly one `Overall Verdict` (`Gesamturteil`):
-   - `REJECTED` (`ABGELEHNT`) if at least 1 item is `failed` (`nicht bestanden`),
-   - `OPEN` (`OFFEN`) if 0 items failed but at least 1 item is `open` (`offen`),
-   - `APPROVED` (`ABGENOMMEN`) otherwise.
+   - `REJECTED` (`ABGELEHNT`) if at least 1 `Blocker` or `Defect` (`failed` / `nicht bestanden`) is proven,
+   - `OPEN` (`OFFEN`) if 0 blockers/defects exist, but at least 1 mandatory proof is missing (`open` / `offen`) or coverage is incomplete,
+   - `APPROVED` (`ABGENOMMEN`) otherwise (pure `Notes` and clearly labeled `Review Limits / not in material` are reported transparently and do not block `APPROVED`).
 
 ### Side Findings (Separate from Main Verdict)
 List any notable side findings observed in the material, or explicitly write `No side findings.` (`Keine Nebenbefunde.`).

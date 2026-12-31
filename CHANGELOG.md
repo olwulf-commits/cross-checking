@@ -6,6 +6,12 @@ Every change updates the version number in the affected `plugin.json` (Semantic 
 Alle wichtigen Änderungen an diesem Repository und seinen Plugins werden hier festgehalten.
 Bei jeder Änderung wird die Versionsnummer in der jeweiligen `plugin.json` erhöht (Semantic Versioning: `MAJOR.MINOR.PATCH`) und hier dokumentiert.
 
+## [1.3.0] - 2026-12-31
+
+### Added / Changed — Hinzugefügt / Geändert
+- **Antigravity plugins (`gegenpruefung` & `gegenpruefung-swarm`, `1.3.0`)**: Synchronized the full v2 rule core across both plugins: unified 4-level severity scale (`Blocker`, `Mangel`, `Hinweis`, `Prüfgrenze / nicht im Material`), mandatory Step 0 (caller/impact list + deterministic pre-checks before starting read-only reviewers), targeted delta re-checks (`Delta-Runde` with matching coverage note in Track A), `Bestandsprüfung ohne Vorlauf` in both plugins, scope-scaled Track D questions (at least 3 for small/delta reviews, 5 for large reviews, plus 2 counter-questions), `read_file` tool fix in `gegenpruefer.md`, clean coordinator vs. read-only reviewer role boundary, and `read_board(seqs=[<seq>])` clarification. Verified in blind cross-plugin tests in Antigravity (9/9 seeded defects detected across both plugins).
+- **Claude plugin (`claude/plugins/cross-checking`, prepared on `1.2.4`)**: Applied the matching 4-level severity scale, Step 0 impact list, delta re-check, and Track C non-website rule to both Claude skills and all 5 read-only agents (`track-a-evidence`, `track-b-questions`, `track-b-code-risks`, `track-c-seo-usability-ai`, `track-d-open-questions`); Claude version bump pending live verification in Claude Code.
+
 ## [1.2.4] - 2026-12-31
 
 ### Changed — Geändert
