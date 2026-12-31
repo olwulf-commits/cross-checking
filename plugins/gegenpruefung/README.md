@@ -12,7 +12,7 @@ Am besten wirkt das Plugin im gegenseitigen Arbeiten: Gib beim Start gern eigene
 
 ## Die 4 Prüfschritte in Spur A
 
-Vor dem Start erstellt der Koordinator in **Schritt 0** eine echte Aufrufer- und Betroffenheitsliste (bei Code, CSS, Templates oder Configs) sowie harte Vor-Checks (z. B. Syntax, SHA256, Kontrast), damit beide Spuren echte Querverbindungen über den Tellerrand prüfen können.
+Vor dem Start erstellt der Koordinator in **Schritt 0** eine echte Aufrufer- und Betroffenheitsliste (bei Code, CSS, Templates oder Configs) sowie harte Vor-Checks (z. B. Syntax, SHA256, Kontrast) und gibt die 4-Stufen-Skala samt Erklärung in jedes Briefing. Spur B schließt vor den Nebenbefunden zwingend mit einem eigenen Abschnitt **Gegenfragen**, und der Bericht nennt die verwendeten Modelle samt Familien-Hinweis (im 2-Spur-Standard laufen beide Spuren auf Neon).
 
 1. Einzelprüfung Stück für Stück: Jede Aussage, Einstellung oder Bedingung einzeln gegen das Original prüfen, mit harter Belegpflicht vor jedem „bestanden“ und lückenloser Abdeckungszeile (bei gezielten Delta-Runden über geänderte Stellen und Schnittstellen).
 2. Beleg- und Scheintest-Prüfung: Behauptete Läufe am Rohprotokoll messen und Test-Sollwerte selbst aus der Anforderung nachrechnen.

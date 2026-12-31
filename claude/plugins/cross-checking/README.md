@@ -18,9 +18,10 @@ AI cross-checking with two review modes and five dedicated strictly read-only re
 
 ## Key Features
 
-- **4-Level Severity Scale:** Distinguishes `Blocker` and `Defect` (`REJECTED`) cleanly from minor `Note` items and clearly marked `Review Limits / not in material` (which do not falsely block `APPROVED`).
+- **4-Level Severity Scale (Explained in Every Briefing):** Every briefing includes one-sentence definitions for `Blocker`, `Defect`, `Note`, and `Review Limit / not in material` so tracks A, B, and C grade consistently and minor `Note` items or missing external files never falsely block `APPROVED`.
+- **Dedicated Counter-Questions & Snippet Restraint:** Tracks B and C include a mandatory `Counter-Questions` section, and Track C bundles missing site-wide context into one summary line for isolated mini-snippets instead of running a mechanical full-site checklist.
 - **Focused Delta Re-Checks:** Follow-up reviews target only fixed items and their direct interfaces instead of re-running everything from scratch.
-- **User Model Override:** Tell Claude at any time which model you want for a specific track or the whole run.
+- **User Model Override & Model-Family Transparency:** Tell Claude at any time which model you want for a specific track or the whole run; reports list each track's model and family (noting when all tracks share one AI family).
 - **Mandatory Side Findings & Side Plan:** Every review ends with a separate `Side Findings` block so out-of-scope observations can continue cleanly in a fresh side chat.
 - **Honest Single-Context Fallback:** In Claude environments without isolated subagents, the skill explicitly reports the single-context limitation instead of faking independent instances.
 

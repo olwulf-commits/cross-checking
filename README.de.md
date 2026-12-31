@@ -24,7 +24,7 @@ Beide Plugins haben eine klare Rolle, damit du je nach Aufgabe das passende Werk
 | Start | `/gegenpruefung` | `/gegenpruefung-swarm` oder Custom Agent `gegenpruefung-swarm` |
 | Prüfspuren | Spur A (Belege, Neon Medium), Spur B (allgemeine Fragen, Neon Low) | Spur A (Belege, Neon Medium), Spur B (Code & Risiken, Carbon High), Spur C (SEO, Search Console, Usability & KI-Sichtbarkeit, Hydrogen XHigh), Spur D (mind. 5 Fragen, kleine/Delta-Läufe mind. 3 + 2 Gegenfragen ohne Antworten, Carbon High) |
 | Verbrauch | Sparsam | Spürbar mehr Zeit und Kontingent |
-| Version | `1.3.0` | `1.3.0` |
+| Version | `1.3.1` | `1.3.1` |
 | Details | [plugins/gegenpruefung](plugins/gegenpruefung/README.md) | [plugins/gegenpruefung-swarm](plugins/gegenpruefung-swarm/README.md) |
 
 ## Alltagssprache, Nebenbefunde und die Spuren C und D
@@ -43,8 +43,8 @@ Die beiden Plugins prüfen Inhalte, schreiben aber selbst keine Texte um. Für d
 
 Dieses Repository bringt inzwischen fertige Plugins für beide Welten mit:
 
-- **Google Antigravity (App, CLI und IDE):** Die zwei getrennten Plugins `plugins/gegenpruefung/` (2 Spuren) und `plugins/gegenpruefung-swarm/` (4 Spuren ABCD) mit Custom Agents und eingebautem Swarm-Board. Für die voreingestellten Modellstufen (`gemini-4-neon-medium`, `gemini-4-carbon-high`, `gemini-4-hydrogen-xhigh` und `gemini-4-neon-low`) braucht man ein passendes Antigravity-Kontingent. Wenn du für einzelne Spuren oder den ganzen Lauf ein anderes verfügbares Modell vorgibst, hat deine Wahl immer Vorrang.
-- **Claude (`Claude Code · Cowork · Claude apps`):** Das fertige Claude-Plugin unter [claude/plugins/cross-checking](claude/plugins/cross-checking/README.md) samt Katalogdatei `.claude-plugin/marketplace.json`, eigenem Icon und [PRIVACY.md](PRIVACY.md) / [PRIVACY.en.md](PRIVACY.en.md). Es bündelt beide Modi (`/cross-checking` mit 2 Spuren und `/cross-checking-abcd` mit 4 Spuren ABCD) sowie fünf schreibgeschützte Subagenten (`sonnet`, `haiku`, `opus`). Wenn du für eine Spur ein anderes Claude-Modell vorgibst, hat deine Wahl immer Vorrang. Läuft das Plugin in einer Claude-Umgebung ohne getrennte Subagenten, benennt es diese Grenze offen, statt mehrere Instanzen vorzutäuschen.
+- **Google Antigravity (App, CLI und IDE):** Die zwei getrennten Plugins `plugins/gegenpruefung/` (2 Spuren) und `plugins/gegenpruefung-swarm/` (4 Spuren ABCD) mit Custom Agents und eingebautem Swarm-Board. Während `gegenpruefung-swarm` gezielt Modellfamilien mischt (`gemini-4-neon-medium`, `gemini-4-carbon-high`, `gemini-4-hydrogen-xhigh`), weisen beide Plugins im Bericht transparent auf die verwendeten Modellfamilien hin (inkl. kurzem Hinweis auf mögliche blinde Flecken, wenn alle Spuren auf derselben Familie liefen). Wenn du für einzelne Spuren oder den ganzen Lauf ein anderes verfügbares Modell vorgibst, hat deine Wahl immer Vorrang.
+- **Claude (`Claude Code · Cowork · Claude apps`):** Das fertige Claude-Plugin unter [claude/plugins/cross-checking](claude/plugins/cross-checking/README.md) samt Katalogdatei `.claude-plugin/marketplace.json`, eigenem Icon und [PRIVACY.md](PRIVACY.md) / [PRIVACY.en.md](PRIVACY.en.md). Es bündelt beide Modi (`/cross-checking` mit 2 Spuren und `/cross-checking-abcd` mit 4 Spuren ABCD), fünf schreibgeschützte Subagenten (`sonnet`, `haiku`, `opus`), die definierte 4-Stufen-Skala direkt im Briefing, einen eigenen Abschnitt `Counter-Questions` in Spur B/C sowie die Sammelzeilen-Bündelung bei isolierten Einzelschnipseln. Wenn du für eine Spur ein anderes Claude-Modell vorgibst, hat deine Wahl immer Vorrang. Läuft das Plugin in einer Claude-Umgebung ohne getrennte Subagenten, benennt es diese Grenze offen, statt mehrere Instanzen vorzutäuschen; laufen alle Spuren innerhalb derselben Modellfamilie, steht im Bericht automatisch ein entsprechender Hinweis.
 
 ## Installation in Claude Code
 

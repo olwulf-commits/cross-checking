@@ -6,6 +6,15 @@ Every change updates the version number in the affected `plugin.json` (Semantic 
 Alle wichtigen Änderungen an diesem Repository und seinen Plugins werden hier festgehalten.
 Bei jeder Änderung wird die Versionsnummer in der jeweiligen `plugin.json` erhöht (Semantic Versioning: `MAJOR.MINOR.PATCH`) und hier dokumentiert.
 
+## [1.3.1] - 2026-12-31
+
+### Added / Changed — Hinzugefügt / Geändert
+- **All plugins (`gegenpruefung`, `gegenpruefung-swarm`, and Claude `cross-checking`, `1.3.1`)**:
+  - **4-level severity definitions inside every briefing:** Briefings now include explicit one-sentence definitions for `Blocker`, `Mangel`/`Defect`, `Hinweis`/`Note`, and `Prüfgrenze / nicht im Material` so Tracks A, B, and C grade consistently.
+  - **Mandatory `Gegenfragen` (`Counter-Questions`) block in Tracks B & C:** Track B (both 2-track and 4-track modes) and Track C now output a dedicated `Gegenfragen` / `Counter-Questions` section enforced by the coordinator quality gates.
+  - **Track C snippet restraint:** Added a clear branch for isolated mini-snippets without full pages or configs, bundling missing site-wide context into **1 summary line** instead of running a full-site checklist mechanically while keeping per-item checks for full deliverables intact.
+  - **Model-family transparency:** Reports list every track's model and model family and automatically append a short blind-spot note whenever all tracks share one AI model family (e.g., Claude defaults, Antigravity 2-track Neon, quota fallback, or user choice).
+
 ## [1.3.0] - 2026-12-31
 
 ### Added / Changed — Hinzugefügt / Geändert

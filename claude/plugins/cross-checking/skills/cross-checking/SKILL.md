@@ -27,6 +27,7 @@ Prepare a factual, neutral briefing without self-praise, expected answers, or se
   - For freshly produced results: honest factual list (attempts, assumptions, open points) — if missing, state `Creation trace not recorded` (results in `OPEN`).
   - For standalone reviews of existing files or fresh chats without prior draft history: explicitly state `Baseline review without prior draft history` (does not block `APPROVED`).
 - **Impact List (Step 0) & Evidence:** Project-wide caller/impact list (for code/CSS/config), raw logs, diffs, or redacted excerpts (never pass credential or environment files, secret folders, private keys, or unredacted access secrets).
+- **Mandatory 4-Level Severity Explanation (in every briefing for Tracks A and B):** Always include not just the level names, but the one-sentence definition for each level inside every briefing: `Blocker` = functional, security, data-integrity, or legal bug or hard threshold breach (forces `REJECTED`); `Defect` (`Mangel`) = clear requirement, logic, structure, or factual error (forces `REJECTED`); `Note` (`Hinweis`) = minor uncritical variance staying within all limits (does NOT block `APPROVED`); `Review Limit / not in material` (`Prüfgrenze`) = missing external data or non-executable check (does NOT block `APPROVED` if no mandatory proof is missing).
 
 ## Step 2 — Model Selection & Environment Check
 
@@ -43,15 +44,15 @@ The bundled subagents default to `sonnet` (Track A) and `haiku` (Track B). If th
 
 1. **Quality Gates:**
    - Track A must contain all 4 blocks, `Coverage`, individual findings with `file:line`, and an `Overall Verdict`.
-   - Track B must contain independent open questions + counter-questions, direct answers with anchors, and explicitly marked open points.
-   - If a subagent fails or omits a mandatory section, re-prompt it once; if it remains incomplete, report `Review incomplete (<track>)` (forces `OPEN` or `REJECTED`).
+   - Track B must contain independent open questions, a dedicated **`Counter-Questions`** (`Gegenfragen`) section before `Side Findings`, direct answers with anchors, and explicitly marked open points.
+   - If a subagent fails or omits a mandatory section (including Track B's `Counter-Questions` block), re-prompt it once; if it remains incomplete, report `Review incomplete (<track>)` (forces `OPEN` or `REJECTED`).
 2. **Coordinator Verification:** Personally check critical findings from Track A and relevant questions from Track B against the originals; run suitable read-only/local verification checks where appropriate.
 3. **Structured Report (Everyday Language, 4-Level Severity Scale):**
    - **Overall Verdict first:**
      - `REJECTED` (`ABGELEHNT`) if at least 1 proven `Blocker` or `Defect` (`Mangel`) exists.
      - `OPEN` (`OFFEN`) if 0 blockers/defects exist, but at least 1 mandatory proof is missing (`open`), a track failed, or a single-context limitation applies.
      - `APPROVED` (`ABGENOMMEN`) otherwise — pure `Notes` (`Hinweise` within all limits) and clearly labeled `Review Limits / not in material` (`Prüfgrenzen`) are reported transparently and do **not** block `APPROVED`.
-     - Always list the models actually used per track.
+     - Always list the models actually used per track **together with their model family**. Whenever all tracks ran within the same model family (which is the default in Claude across `sonnet`, `haiku`, and `opus`), automatically add one short sentence: `Note on independence: All tracks ran in isolated contexts, but within the same model family; shared blind spots remain possible, so consider a second check from another AI family for high-stakes decisions.`
    - **Blockers, Defects & Mandatory Open Points:** Individual bullet points or compact table with exact location (`file:line`), severity, and track (A/B) — cleanly separated from harmless `Notes` and `Review Limits`.
    - **Cross-File Impact Overview (for code/CSS/templates):** Concise summary of which other files or areas are affected (from Step 0 + Tracks A/B).
    - **Side Findings (Looking Beyond the Core Scope — Mandatory Block):** Always include this section separated from the main verdict (if none exist, explicitly write `No side findings.` / `Keine Nebenbefunde.`). Keep legacy technical debt strictly out of small tasks:

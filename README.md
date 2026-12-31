@@ -24,7 +24,7 @@ Both plugins have a clear role so you can pick the right tool for the task at ha
 | How to start | `/gegenpruefung` | `/gegenpruefung-swarm` or custom agent `gegenpruefung-swarm` |
 | Review tracks | Track A (evidence, Neon Medium), Track B (general questions, Neon Low) | Track A (evidence, Neon Medium), Track B (code & risks, Carbon High), Track C (SEO, Search Console, usability & AI citation readiness, Hydrogen XHigh), Track D (at least 5 questions, 3 for small/delta reviews + 2 counter-questions without answers, Carbon High) |
 | Resource usage | Light | Noticeably more time and quota |
-| Version | `1.3.0` | `1.3.0` |
+| Version | `1.3.1` | `1.3.1` |
 | Details | [plugins/gegenpruefung](plugins/gegenpruefung/README.md) | [plugins/gegenpruefung-swarm](plugins/gegenpruefung-swarm/README.md) |
 
 ## Plain language, side findings, and Tracks C and D
@@ -43,8 +43,8 @@ Both plugins review content without rewriting it themselves. When German copy ne
 
 This repository now ships ready-to-use plugins for both environments:
 
-- **Google Antigravity (App, CLI, and IDE):** Two separate plugins under `plugins/gegenpruefung/` (2 tracks) and `plugins/gegenpruefung-swarm/` (4 tracks ABCD) using custom agents and the built-in Swarm board. Running the default model tiers (`gemini-4-neon-medium`, `gemini-4-carbon-high`, `gemini-4-hydrogen-xhigh`, and `gemini-4-neon-low`) requires matching Antigravity quota. Whenever you explicitly request a different available model for individual tracks or the whole run, your choice takes precedence.
-- **Claude (`Claude Code · Cowork · Claude apps`):** A ready-to-submit Claude plugin under [claude/plugins/cross-checking](claude/plugins/cross-checking/README.md) with root catalog `.claude-plugin/marketplace.json`, custom icon, and [PRIVACY.en.md](PRIVACY.en.md) / [PRIVACY.md](PRIVACY.md). It bundles both modes (`/cross-checking` 2-track and `/cross-checking-abcd` 4-track ABCD) plus five strictly read-only subagents (`sonnet`, `haiku`, `opus`). Whenever you ask for a different Claude model on a track, your choice takes precedence. If run in a Claude environment without isolated subagents, the skill explicitly reports that limitation instead of faking separate instances.
+- **Google Antigravity (App, CLI, and IDE):** Two separate plugins under `plugins/gegenpruefung/` (2 tracks) and `plugins/gegenpruefung-swarm/` (4 tracks ABCD) using custom agents and the built-in Swarm board. While `gegenpruefung-swarm` mixes model families (`gemini-4-neon-medium`, `gemini-4-carbon-high`, `gemini-4-hydrogen-xhigh`), both plugins transparently state each track's model family in the report (noting when all tracks share one family). Whenever you explicitly request a different available model for individual tracks or the whole run, your choice takes precedence.
+- **Claude (`Claude Code · Cowork · Claude apps`):** A ready-to-submit Claude plugin under [claude/plugins/cross-checking](claude/plugins/cross-checking/README.md) with root catalog `.claude-plugin/marketplace.json`, custom icon, and [PRIVACY.en.md](PRIVACY.en.md) / [PRIVACY.md](PRIVACY.md). It bundles both modes (`/cross-checking` 2-track and `/cross-checking-abcd` 4-track ABCD), five strictly read-only subagents (`sonnet`, `haiku`, `opus`), full 4-level severity definitions inside every briefing, mandatory `Counter-Questions` blocks in Tracks B/C, and one-line context bundling for isolated mini-snippets in Track C. Whenever you ask for a different Claude model on a track, your choice takes precedence. If run in a Claude environment without isolated subagents, the skill explicitly reports that limitation instead of faking separate instances, and reports clearly when all tracks share the same AI model family.
 
 ## Installation in Claude Code
 

@@ -27,6 +27,7 @@ Create a factual, neutral briefing without self-praise, expected answers, or sec
   - For freshly produced results: honest factual list (attempts, assumptions, open points) — if missing, state `Creation trace not recorded` (results in `OPEN`).
   - For standalone reviews of existing files or fresh chats without prior draft history: explicitly state `Baseline review without prior draft history` (does not block `APPROVED`).
 - **Impact List (Step 0) & Evidence:** Project-wide caller/impact list (for code/CSS/config), raw logs, diffs, or redacted excerpts stored in the user's designated temporary folder (never inside the project repository; never pass credential or environment files, secret folders, private keys, or unredacted access secrets).
+- **Mandatory 4-Level Severity Explanation (in every briefing for all 4 tracks):** Always include not just the level names, but the one-sentence definition of each level inside every briefing: `Blocker` = functional, security, data-integrity, or legal bug or hard threshold breach (forces `REJECTED`); `Defect` (`Mangel`) = clear requirement, logic, structure, or factual error (forces `REJECTED`); `Note` (`Hinweis`) = minor uncritical variance staying within all limits (does NOT block `APPROVED`); `Review Limit / not in material` (`Prüfgrenze`) = external data or non-executable check (does NOT block `APPROVED` if no mandatory proof is missing).
 
 ## Step 2 — Model Selection & Environment Check
 
@@ -43,7 +44,7 @@ If the user explicitly requests a different model for specific tracks or the who
 - **If isolated subagents are available (e.g., Claude Code):** Launch all four bundled read-only subagents **in parallel** with fresh, isolated contexts and identical neutral briefings (never share findings across tracks):
   1. `track-a-evidence` — Evidence & original-source fidelity (4 blocks)
   2. `track-b-code-risks` — Code, technical logic, edge cases, security & risks
-  3. `track-c-seo-usability-ai` — SEO, Google Search Console, duplicate content, usability, cross-area impact (using Step 0 list) & AI citation visibility (for non-web local tools/plugins: mark web SEO `not applicable` and focus on everyday usability & workflow clarity)
+  3. `track-c-seo-usability-ai` — SEO, Google Search Console, duplicate content, usability, cross-area impact (using Step 0 list) & AI citation visibility (for isolated mini-snippets without full pages/configs: bundle missing site-wide context in **1 summary line**; for non-web local tools/plugins: mark web SEO `not applicable`)
   4. `track-d-open-questions` — At least 5 sharp open questions (at least 3 for small/delta checks) + at least 2 fundamental counter-questions **without** any self-written answers
 - **If the current Claude environment cannot spawn isolated subagents (e.g., single-context chat):** Never pretend that four independent instances ran. Explicitly state at the top of your report: `Single-context limitation: This Claude environment does not support isolated subagents; the four ABCD tracks were executed sequentially in one context.` Work through Tracks A, B, C, and D cleanly in order (generating Track D's unanswered questions before checking them), and recommend Claude Code or a fresh second chat for true multi-instance separation.
 
@@ -51,7 +52,7 @@ If the user explicitly requests a different model for specific tracks or the who
 
 1. **Quality Gates (re-prompt once if a mandatory item is missing; otherwise mark `Review incomplete (<track>)`):**
    - **Track A:** All 4 blocks, `Coverage`, individual findings with `file:line` and severity (`Blocker` / `Defect` / `Note` / `Review Limit`), `Overall Verdict`.
-   - **Track B & C:** Independent open questions + counter-questions, concrete anchors (`file:line`), cross-file impact analysis (using Step 0 list), and explicit `Review Limit / not in material` or `not applicable` markers.
+   - **Track B & C:** Independent open questions, a clearly separated **`Counter-Questions`** (`Gegenfragen`) section before `Side Findings`, concrete anchors (`file:line`), cross-file impact analysis (using Step 0 list), and explicit `Review Limit / not in material` (bundled as 1 summary line for isolated mini-snippets in Track C) or `not applicable` markers. Re-prompt once if the `Counter-Questions` section is missing.
    - **Track D:** At least **5 open questions** (at least **3** for small, focused changes or delta re-checks) and at least **2 fundamental counter-questions** with anchors — and **zero** self-written answers.
 2. **Coordinator Verification at the Original:**
    - Verify critical findings (`Blocker`/`Defect`) from Tracks A, B, and C directly against the original files and run practical read-only checks (syntax, JSON/XML validation, grep scans) where appropriate.
@@ -61,7 +62,7 @@ If the user explicitly requests a different model for specific tracks or the who
      - `REJECTED` (`ABGELEHNT`) if at least 1 proven `Blocker` or `Defect` (`Mangel`) exists.
      - `OPEN` (`OFFEN`) if 0 blockers/defects exist, but at least 1 mandatory proof is missing (`open`), a track failed, or a single-context limitation applies.
      - `APPROVED` (`ABGENOMMEN`) otherwise — pure `Notes` (`Hinweise` within all limits) and clearly labeled `Review Limits / not in material` (`Prüfgrenzen`) are reported transparently and do **not** block `APPROVED`.
-     - State transparently which model ran on each track.
+     - State transparently which model ran on each track **together with its model family**. Whenever all tracks ran within the same model family (which is the default in Claude across `sonnet` and `opus`, or after a fallback/user choice), automatically add one short sentence: `Note on independence: All tracks ran in isolated contexts, but within the same model family; shared blind spots remain possible, so consider a second check from another AI family for high-stakes decisions.`
    - **Blockers, Defects & Mandatory Open Points:** Individual items with `file:line`, severity, and track (A/B/C/D) — cleanly separated from harmless `Notes` and `Review Limits`.
    - **Cross-File Impact Overview (for code/CSS/templates):** Concise summary of which other files or areas are affected (from Step 0 + Tracks B/C).
    - **Verified Track D Questions & Counter-Questions:** Each question paired with your evidence-backed short answer.
