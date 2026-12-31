@@ -1,6 +1,6 @@
 ---
 name: cross-checking-abcd
-description: Independent 4-track ABCD cross-checking tailored for web development, websites, web plans, and online publishing. Runs four strictly read-only review subagents (A evidence, B code & risks, C SEO/Search Console/duplicate content/usability/AI visibility, D 3–5+2 unanswered questions), runs local validation checks, and writes out-of-scope side findings to a separate local side-plan file (or chat block).
+description: Independent 4-track ABCD cross-checking tailored for web development, websites, web plans, and online publishing. Runs four strictly read-only review subagents (A evidence, B code & risks, C SEO/Search Console/duplicate content/usability/AI visibility, D at least 5 open questions — 3 for small or delta checks — plus 2 unanswered counter-questions), runs local validation checks, and writes out-of-scope side findings to a separate local side-plan file (or chat block).
 ---
 
 # Cross-Checking ABCD (4-Track Review Bench with Read-Only Subagents)

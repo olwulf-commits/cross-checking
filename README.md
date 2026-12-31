@@ -22,9 +22,9 @@ Both plugins have a clear role so you can pick the right tool for the task at ha
 | --- | --- | --- |
 | Focus | Universal for all topics and formats | Web development, web plans, websites, and online publishing |
 | How to start | `/gegenpruefung` | `/gegenpruefung-swarm` or custom agent `gegenpruefung-swarm` |
-| Review tracks | Track A (evidence, Neon Medium), Track B (general questions, Neon Low) | Track A (evidence, Neon Medium), Track B (code & risks, Carbon High), Track C (SEO, Search Console, usability & AI citation readiness, Hydrogen XHigh), Track D (at least 5 questions + 2 counter-questions without answers, Carbon High) |
+| Review tracks | Track A (evidence, Neon Medium), Track B (general questions, Neon Low) | Track A (evidence, Neon Medium), Track B (code & risks, Carbon High), Track C (SEO, Search Console, usability & AI citation readiness, Hydrogen XHigh), Track D (at least 5 questions, 3 for small/delta reviews + 2 counter-questions without answers, Carbon High) |
 | Resource usage | Light | Noticeably more time and quota |
-| Version | `1.2.1` | `1.2.1` |
+| Version | `1.3.0` | `1.3.0` |
 | Details | [plugins/gegenpruefung](plugins/gegenpruefung/README.md) | [plugins/gegenpruefung-swarm](plugins/gegenpruefung-swarm/README.md) |
 
 ## Plain language, side findings, and Tracks C and D
@@ -33,7 +33,7 @@ Both plugins are made not just for developers, but for anyone who wants to truly
 
 Inside `gegenpruefung-swarm`, Track C and Track D look out for things that easily slip past everyday reviews. On web and content work, Track C checks SEO, Google Search Console signals, duplicate content and topic cannibalization, usability, and AI readability. The goal is simple: structure pages so AI systems link back to the source instead of quietly pulling raw facts without sending readers.
 
-Track D follows one simple rule: it leaves every question intentionally unanswered. Instead, it gathers at least five open questions and at least two fundamental counter-questions. That makes the difference. Because the model cannot talk itself into comfortable answers, those questions often land right on the real blind spots. Only afterward does the coordinator walk through each question directly against the originals. If you want maximum independence, launch `gegenpruefung-swarm` from the agent menu in a fresh chat so the coordinator is not the same agent that just wrote the draft.
+Track D follows one simple rule: it leaves every question intentionally unanswered. Instead, it gathers at least five open questions (at least three for small or delta reviews) and at least two fundamental counter-questions. That makes the difference. Because the model cannot talk itself into comfortable answers, those questions often land right on the real blind spots. Only afterward does the coordinator walk through each question directly against the originals. If you want maximum independence, launch `gegenpruefung-swarm` from the agent menu in a fresh chat so the coordinator is not the same agent that just wrote the draft.
 
 ## Companion tools for German texts
 

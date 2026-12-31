@@ -22,9 +22,9 @@ Beide Plugins haben eine klare Rolle, damit du je nach Aufgabe das passende Werk
 | --- | --- | --- |
 | Schwerpunkt | Universell für alle Themen und Formate | Webentwicklung, Web-Pläne, Websites und Online-Redaktion |
 | Start | `/gegenpruefung` | `/gegenpruefung-swarm` oder Custom Agent `gegenpruefung-swarm` |
-| Prüfspuren | Spur A (Belege, Neon Medium), Spur B (allgemeine Fragen, Neon Low) | Spur A (Belege, Neon Medium), Spur B (Code & Risiken, Carbon High), Spur C (SEO, Search Console, Usability & KI-Sichtbarkeit, Hydrogen XHigh), Spur D (mind. 5 Fragen + 2 Gegenfragen ohne Antworten, Carbon High) |
+| Prüfspuren | Spur A (Belege, Neon Medium), Spur B (allgemeine Fragen, Neon Low) | Spur A (Belege, Neon Medium), Spur B (Code & Risiken, Carbon High), Spur C (SEO, Search Console, Usability & KI-Sichtbarkeit, Hydrogen XHigh), Spur D (mind. 5 Fragen, kleine/Delta-Läufe mind. 3 + 2 Gegenfragen ohne Antworten, Carbon High) |
 | Verbrauch | Sparsam | Spürbar mehr Zeit und Kontingent |
-| Version | `1.2.1` | `1.2.1` |
+| Version | `1.3.0` | `1.3.0` |
 | Details | [plugins/gegenpruefung](plugins/gegenpruefung/README.md) | [plugins/gegenpruefung-swarm](plugins/gegenpruefung-swarm/README.md) |
 
 ## Alltagssprache, Nebenbefunde und die Spuren C und D
@@ -33,7 +33,7 @@ Beide Plugins sind nicht nur für Entwickler gedacht, sondern für alle, die KI-
 
 In `gegenpruefung-swarm` decken Spur C und Spur D Bereiche ab, die im Alltag leicht durchrutschen. Bei Website- und Content-Themen schaut Spur C auf SEO, Google Search Console, doppelte Inhalte (Duplicate Content und Themen-Kannibalisierung), Usability und KI-Lesbarkeit. Das Ziel dabei ist klar: Seiten so aufbauen, dass KI-Systeme auf die Quelle verlinken, statt den Inhalt nur still als Rohdaten abzugreifen.
 
-Spur D folgt einer einfachen Spielregel: Sie lässt jede Frage bewusst unbeantwortet. Stattdessen sammelt sie mindestens fünf offene Fragen und mindestens zwei grundlegende Gegenfragen. Das macht den Unterschied. Weil das Modell sich keine bequemen Antworten zurechtlegen kann, treffen diese Fragen oft genau die blinden Flecken. Erst danach geht der Koordinator jede Frage einzeln am Original durch. Wer besonders unabhängig prüfen möchte, startet `gegenpruefung-swarm` über das Agent-Menü in einem frischen Chat, damit nicht derselbe Agent koordiniert, der den Entwurf gerade erstellt hat.
+Spur D folgt einer einfachen Spielregel: Sie lässt jede Frage bewusst unbeantwortet. Stattdessen sammelt sie mindestens fünf offene Fragen (bei kleinen oder Delta-Prüfungen mindestens drei) und mindestens zwei grundlegende Gegenfragen. Das macht den Unterschied. Weil das Modell sich keine bequemen Antworten zurechtlegen kann, treffen diese Fragen oft genau die blinden Flecken. Erst danach geht der Koordinator jede Frage einzeln am Original durch. Wer besonders unabhängig prüfen möchte, startet `gegenpruefung-swarm` über das Agent-Menü in einem frischen Chat, damit nicht derselbe Agent koordiniert, der den Entwurf gerade erstellt hat.
 
 ## Ergänzung für deutsche Texte
 
