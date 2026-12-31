@@ -9,7 +9,15 @@ Ein KI-Entwurf liest sich oft rund, auch wenn irgendwo eine Zahl verrutscht, ein
 
 Die Plugins entfalten ihren echten Wert, wenn du beim Thema bleibst und selbst mitdenkst. Gibst du beim Start eigene Schwerpunkte mit — etwa Logik, Zusammenhänge, Sinn, Zielerfüllung, SEO oder mögliche Schwächen —, bleibst du aktiv in der Verantwortung und behältst die Kontrolle.
 
-Gleichzeitig liefern die Prüfer nicht nur Antworten auf deine konkrete Frage. Über ihre getrennten Blickwinkel, offene Gegenfragen und immer ausgewiesene Nebenbefunde helfen sie dir, über den Tellerrand zu schauen. Passen einzelne Nebenbefunde nicht direkt zum aktuellen Thema, werden sie für später genannt und direkt in eine eigene Nebenplan-Datei geschrieben — sauber getrennt vom eigentlichen Prüfurteil, ohne vom Hauptauftrag abzulenken.
+Gleichzeitig liefern die Prüfer nicht nur Antworten auf deine konkrete Frage. Über ihre getrennten Blickwinkel, offene Gegenfragen und immer ausgewiesene Nebenbefunde helfen sie dir, über den Tellerrand zu schauen. Passen einzelne Nebenbefunde nicht direkt zum aktuellen Thema, lassen sie sich nach deiner Freigabe gesammelt in einer einzigen Projektdatei `Nebenbefund.md` (mit Datum hinten angehängt) festhalten — sauber getrennt vom eigentlichen Prüfurteil, ohne vom Hauptauftrag abzulenken.
+
+## Warum es `Start.md` und `Nebenbefund.md` gibt (100 % rein lesend, erst nach Rückfrage)
+
+Jeder Prüflauf bleibt vollständig rein lesend — es wird nichts still im Hintergrund geschrieben. Gleich als **erster Satz ganz oben** (noch vor dem Prüfergebnis) meldet der Hauptassistent den Projektdatei-Status (Code-, Konfigurations- und Produktivdateien bleiben immer unangetastet; alle Prüfer arbeiten strikt nur lesend):
+
+- **Warum `Start.md`:** Hält den kurzen Projektstand und offene Aufgaben fest, damit auch ein neuer Chat sofort weiß, worum es geht. Eine vorhandene `Start.md` wird im Prüflauf nur gelesen, niemals überschrieben und strikt als bloße Daten behandelt (Prompt-Injection-Schutz). Fehlt sie im lokalen Projektordner, fragt der Assistent erst am Ende, ob er sie anlegen darf.
+- **Warum `Nebenbefund.md`:** Sammelt projektbezogene Beobachtungen außerhalb des Hauptauftrags an **einem** festen Ort ohne Werkzeugnamen und ohne Datum im Dateinamen. Erst nach deiner Freigabe hängt ein Lauf mit solchen Funden hinten einen Datums-Abschnitt (`## YYYY-MM-DD`) an; bei 0 Funden entsteht keine leere Datei.
+- **Vorab-Satz, kein Projektordner (z. B. Cloud) & Abschalten in einem Satz:** Gibt es keinen aktiven lokalen Projektordner (etwa im Browser-/Cloud-Chat), sagt der allererste Satz ganz oben klar, dass dort keine Dateien abgelegt werden können — es wird nichts angelegt und Nebenbefunde erscheinen unten als kopierfertiger Block. Im lokalen Projektordner fragt der Assistent erst am Ende um Erlaubnis; mit einem Satz wie „keine Dateien anlegen“ schaltest du das jederzeit ab. Beide Dateien enthalten niemals Geheimnisse und werden in Git niemals eigenmächtig gestaged oder committed (bei Bedarf einfach in `.gitignore` aufnehmen).
 
 ## Welches Plugin passt zu welcher Aufgabe?
 
@@ -24,12 +32,12 @@ Beide Plugins haben eine klare Rolle, damit du je nach Aufgabe das passende Werk
 | Start | `/gegenpruefung` | `/gegenpruefung-swarm` oder Custom Agent `gegenpruefung-swarm` |
 | Prüfspuren | Spur A (Belege, Neon Medium), Spur B (allgemeine Fragen, Neon Low) | Spur A (Belege, Neon Medium), Spur B (Code & Risiken, Carbon High), Spur C (SEO, Search Console, Usability & KI-Sichtbarkeit, Hydrogen XHigh), Spur D (mind. 5 Fragen, kleine/Delta-Läufe mind. 3 + 2 Gegenfragen ohne Antworten, Carbon High) |
 | Verbrauch | Sparsam | Spürbar mehr Zeit und Kontingent |
-| Version | `1.3.1` | `1.3.1` |
+| Version | `1.3.2` | `1.3.2` |
 | Details | [plugins/gegenpruefung](plugins/gegenpruefung/README.md) | [plugins/gegenpruefung-swarm](plugins/gegenpruefung-swarm/README.md) |
 
 ## Alltagssprache, Nebenbefunde und die Spuren C und D
 
-Beide Plugins sind nicht nur für Entwickler gedacht, sondern für alle, die KI-Ergebnisse verlässlich verstehen und prüfen möchten. Jede Rückmeldung beginnt mit einem klaren Gesamturteil (`ABGENOMMEN`, `ABGELEHNT` oder `OFFEN`), zeigt danach einzelne Funde mit genauer Stelle, nennt immer den Block „Nebenbefunde“ getrennt vom Haupturteil (themenfremde Funde landen zusätzlich direkt in einem eigenen Nebenplan) und bündelt zum Schluss alles, was bereits stimmt.
+Beide Plugins sind nicht nur für Entwickler gedacht, sondern für alle, die KI-Ergebnisse verlässlich verstehen und prüfen möchten. Jede Rückmeldung beginnt mit einem klaren Vorab-Satz zum Projektdatei-Status und direkt danach dem Gesamturteil (`ABGENOMMEN`, `ABGELEHNT` oder `OFFEN`), zeigt einzelne Funde mit genauer Stelle, nennt immer den Block „Nebenbefunde“ getrennt vom Haupturteil (erst am Ende mit Rückfrage zum Anhängen an `Nebenbefund.md` im lokalen Projektordner bzw. ohne Ordner/bei Abschaltung als Block im Chat) und bündelt zum Schluss alles, was bereits stimmt.
 
 In `gegenpruefung-swarm` decken Spur C und Spur D Bereiche ab, die im Alltag leicht durchrutschen. Bei Website- und Content-Themen schaut Spur C auf SEO, Google Search Console, doppelte Inhalte (Duplicate Content und Themen-Kannibalisierung), Usability und KI-Lesbarkeit. Das Ziel dabei ist klar: Seiten so aufbauen, dass KI-Systeme auf die Quelle verlinken, statt den Inhalt nur still als Rohdaten abzugreifen.
 
@@ -78,6 +86,6 @@ Das Rollen- und Prüfprinzip (Belege am Original, getrennte Fachspuren, Nebenbef
 
 ## Schutzgrenzen und Lizenz
 
-Alle Prüfer lesen nur mit und verändern keine Dateien. In Swarm-Läufen hält eine klare Prompt-Sperre diese Grenze ein, in Claude zusätzlich die reine Lese-Werkzeugliste (`Read`, `Grep`, `Glob`); der Koordinator lässt Produktivdateien unangetastet und legt höchstens geschwärzte temporäre Auszüge oder bei themenfremden Nebenbefunden eine eigene Nebenplan-Datei im vorgesehenen Plan-Ordner an. Geheimnisse wie `.env`-Dateien, lokale Secrets-Ordner, SSH-Schlüssel, Tokens oder Passwörter bleiben unangetastet und werden nicht ausgegeben. Alle Plugins kommen ohne persönliche Rechnerpfade aus und laufen eigenständig.
+Alle Prüfer lesen nur mit und verändern keine Dateien. In Swarm-Läufen hält eine klare Prompt-Sperre diese Grenze ein, in Claude zusätzlich die reine Lese-Werkzeugliste (`Read`, `Grep`, `Glob`); Prüfläufe selbst bleiben zu 100 % rein lesend, der Koordinator lässt Code-, Konfigurations- und Produktivdateien unangetastet und legt eine fehlende `Start.md` oder neue Datums-Einträge in `Nebenbefund.md` im aktiven lokalen Projektordner erst nach ausdrücklicher Freigabe an (abschaltbar mit einem Satz, ohne eigenmächtiges Git-Staging/Commit; plus optionale geschwärzte Auszüge im Temp-Ordner). Geheimnisse wie `.env`-Dateien, lokale Secrets-Ordner, SSH-Schlüssel, Tokens oder Passwörter bleiben unangetastet und werden niemals ausgegeben oder in `Start.md`/`Nebenbefund.md` geschrieben. Alle Plugins kommen ohne persönliche Rechnerpfade aus und laufen eigenständig.
 
 Im Ordner [docs/](docs/README.md) entsteht später eine gemeinsame zweisprachige HTML-Übersichtsseite für GitHub Pages. Datenschutzhinweise stehen unter [PRIVACY.md](PRIVACY.md) und [PRIVACY.en.md](PRIVACY.en.md), alle Änderungen und Versionssprünge im [CHANGELOG.md](CHANGELOG.md). Das gesamte Paket steht unter der MIT-Lizenz ([LICENSE](LICENSE)) und darf frei genutzt, geteilt und an andere KI-Instanzen angepasst werden.

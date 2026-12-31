@@ -1,6 +1,6 @@
 # Privacy Notice for Cross-Checking
 
-Effective: December 30, 2026
+Effective: December 31, 2026
 
 [Deutsche Fassung](PRIVACY.md)
 
@@ -10,7 +10,7 @@ By using the plugins, Olaf Wulf does not gain access to your prompts, code, file
 
 The AI application used (such as Claude, Claude Code, or Google Antigravity) processes inputs, files, and outputs under the terms and privacy policies of its respective provider. Cross-Checking does not alter that processing or the retention periods applicable there.
 
-All reviewer roles operate strictly read-only and are instructed never to read or output `.env` files, secret folders, SSH configurations, keys, or passwords. When out-of-scope side findings are written to a separate side-plan file, this happens solely locally in the user's own environment.
+All reviewer roles operate strictly read-only and are instructed never to read or output `.env` files, secret folders, SSH configurations, keys, or passwords. Review runs themselves remain 100% read-only; the main assistant announces the project-file status upfront and only creates a missing `Start.md` or appends dated out-of-scope side findings to `Nebenbefund.md` inside an active local project folder after explicit user confirmation, solely locally in the user's own environment (opt-out in one sentence; no files are created without a local project folder; code and production files remain untouched).
 
 When contacting the publisher voluntarily or making public GitHub posts, the publisher processes the information provided to handle your request (legal basis: Art. 6(1)(f) GDPR). Data is deleted once it is no longer needed for handling the inquiry or legal obligations. Please do not publish confidential texts or personal data of third parties.
 

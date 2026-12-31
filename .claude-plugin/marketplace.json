@@ -1,6 +1,6 @@
 {
   "name": "cross-checking",
-  "description": "AI cross-checking plugin (2-track & 4-track ABCD) with read-only review subagents, local validation checks, and separate local side-plan file output",
+  "description": "AI cross-checking plugin (2-track & 4-track ABCD) with strictly read-only review subagents, local validation checks, and optional project notes (Start.md & Nebenbefund.md)",
   "owner": {
     "name": "Olaf Wulf"
   },
@@ -8,7 +8,7 @@
     {
       "name": "cross-checking",
       "source": "./claude/plugins/cross-checking",
-      "description": "2-track (all topics) and 4-track ABCD AI cross-checking with five strictly read-only subagents; the main assistant runs local validation checks and writes out-of-scope side findings to a separate local side-plan file (or chat block) and redacted extracts to a temporary folder"
+      "description": "2-track (all topics) and 4-track ABCD AI cross-checking that runs 100% read-only with five read-only subagents and local validation checks; opens with an upfront project-file status notice and only writes optional Start.md or dated Nebenbefund.md entries in a local project folder after user confirmation (copy-ready chat block without a project folder)"
     }
   ]
 }

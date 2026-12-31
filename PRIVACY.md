@@ -1,6 +1,6 @@
 # Datenschutzhinweis für Cross-Checking (Gegenprüfung)
 
-Stand: 30. Dezember 2026
+Stand: 31. Dezember 2026
 
 [English version](PRIVACY.en.md)
 
@@ -10,7 +10,7 @@ Durch die Nutzung der Plugins erhält Olaf Wulf keinen Zugriff auf eingegebene T
 
 Die verwendete KI-Anwendung (z. B. Claude, Claude Code oder Google Antigravity) verarbeitet Eingaben, Dateien und Ausgaben nach den Bedingungen und Datenschutzhinweisen ihres jeweiligen Anbieters. Cross-Checking verändert diese Verarbeitung oder die dort geltenden Speicherfristen nicht.
 
-Alle Prüfrollen arbeiten strikt nur lesend und dürfen keine `.env`-Dateien, Secrets-Ordner, SSH-Konfigurationen, Schlüssel oder Passwörter auslesen oder ausgeben. Wenn themenfremde Nebenbefunde als Nebenplan-Datei abgelegt werden, geschieht dies ausschließlich lokal in der Umgebung der nutzenden Person.
+Alle Prüfrollen arbeiten strikt nur lesend und dürfen keine `.env`-Dateien, Secrets-Ordner, SSH-Konfigurationen, Schlüssel oder Passwörter auslesen oder ausgeben. Prüfläufe selbst bleiben zu 100 % rein lesend; der Hauptassistent meldet den Projektdatei-Status direkt im ersten Satz vorab und legt eine fehlende `Start.md` oder neue Datums-Einträge in `Nebenbefund.md` in einem aktiven lokalen Projektordner erst nach ausdrücklicher Freigabe der nutzenden Person lokal in deren eigener Umgebung an (mit einem Satz abschaltbar; ohne lokalen Projektordner werden keine Dateien angelegt; Code- und Produktivdateien bleiben unangetastet).
 
 Bei freiwilligen Kontaktaufnahmen oder öffentlichen GitHub-Beiträgen erhält der Herausgeber die dort mitgeteilten Informationen zur Bearbeitung des Anliegens (Rechtsgrundlage: Art. 6 Abs. 1 Buchst. f DSGVO). Sie werden gelöscht, sobald sie für die Bearbeitung und gesetzliche Pflichten nicht mehr erforderlich sind. Bitte veröffentlichen Sie keine vertraulichen Texte oder persönlichen Daten Dritter.
 

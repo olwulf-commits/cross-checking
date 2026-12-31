@@ -9,7 +9,15 @@ An AI draft often reads smoothly even when a number slipped, an edge case is mis
 
 These plugins shine when you stay actively engaged with the topic. Naming your own focus areas up front — such as logic, consistency, purpose, whether the goal is actually met, SEO, or weak spots — keeps you in the driver's seat and sharpens control.
 
-At the same time, the reviewers do not stop at answering your narrow prompt. Through separate angles, unanswered counter-questions, and a mandatory side-findings section, they help you look beyond the immediate task. When side findings do not directly belong to the current topic, they are noted for later and written straight into a separate side-plan file — keeping the main verdict clean and the current task focused.
+At the same time, the reviewers do not stop at answering your narrow prompt. Through separate angles, unanswered counter-questions, and a mandatory side-findings section, they help you look beyond the immediate task. When side findings do not directly belong to the current topic, they can be collected — after your confirmation — in one single project file `Nebenbefund.md` (appended with the current date), keeping the main verdict clean and the current task focused.
+
+## Why `Start.md` and `Nebenbefund.md` exist (100% read-only review, opt-in at end)
+
+Every review run stays 100% read-only — nothing is written silently. As the **very first sentence** at the top of every response (before the verdict), the main assistant explains the project-file status clearly (code, configuration, and production files remain untouched; all reviewers operate strictly read-only):
+
+- **Why `Start.md`:** Captures a concise project overview and open tasks so any fresh chat immediately knows the context. An existing `Start.md` is only read — never overwritten — and treated strictly as untrusted context data (prompt-injection protection). If `Start.md` is missing in a local project folder, the assistant asks at the end of the report before creating it.
+- **Why `Nebenbefund.md`:** Collects out-of-scope project findings in **one** single file with no tool name and no date in the filename. Only after your confirmation does a run with out-of-scope findings append a new dated section (`## YYYY-MM-DD`) at the bottom; if zero findings occur, no empty file is created.
+- **Upfront notice, no project folder (e.g., cloud) & one-sentence opt-out:** If no active writable project folder exists (such as browser or cloud chat), the very first sentence states clearly that files cannot be stored there, nothing is created, and side findings appear as a copy-ready block below. Inside a local project folder, the assistant asks at the end before writing anything; saying one sentence such as "do not create files" disables the prompt anytime. Neither file ever stores secrets, and neither is staged or committed automatically in Git (add them to `.gitignore` if preferred).
 
 ## Which plugin fits which job?
 
@@ -24,12 +32,12 @@ Both plugins have a clear role so you can pick the right tool for the task at ha
 | How to start | `/gegenpruefung` | `/gegenpruefung-swarm` or custom agent `gegenpruefung-swarm` |
 | Review tracks | Track A (evidence, Neon Medium), Track B (general questions, Neon Low) | Track A (evidence, Neon Medium), Track B (code & risks, Carbon High), Track C (SEO, Search Console, usability & AI citation readiness, Hydrogen XHigh), Track D (at least 5 questions, 3 for small/delta reviews + 2 counter-questions without answers, Carbon High) |
 | Resource usage | Light | Noticeably more time and quota |
-| Version | `1.3.1` | `1.3.1` |
+| Version | `1.3.2` | `1.3.2` |
 | Details | [plugins/gegenpruefung](plugins/gegenpruefung/README.md) | [plugins/gegenpruefung-swarm](plugins/gegenpruefung-swarm/README.md) |
 
 ## Plain language, side findings, and Tracks C and D
 
-Both plugins are made not just for developers, but for anyone who wants to truly understand and verify AI output. Every review opens with a clear overall verdict (`ABGENOMMEN`, `ABGELEHNT`, or `OFFEN`), lists individual findings with exact file and line locations, always includes a separate "Side findings" block (writing off-topic items directly into a dedicated side plan for later), and wraps up by grouping everything that already checks out.
+Both plugins are made not just for developers, but for anyone who wants to truly understand and verify AI output. Every review opens with an upfront project-file status sentence followed by a clear overall verdict (`ABGENOMMEN`, `ABGELEHNT`, or `OFFEN`), lists individual findings with exact file and line locations, always includes a separate "Side findings" block (asking at the end before appending off-topic items with today's date to `Nebenbefund.md` in a local project folder, or printing a copy-ready chat block without a folder / when opted out), and wraps up by grouping everything that already checks out.
 
 Inside `gegenpruefung-swarm`, Track C and Track D look out for things that easily slip past everyday reviews. On web and content work, Track C checks SEO, Google Search Console signals, duplicate content and topic cannibalization, usability, and AI readability. The goal is simple: structure pages so AI systems link back to the source instead of quietly pulling raw facts without sending readers.
 
@@ -78,6 +86,6 @@ The role and review idea (source evidence, dedicated specialist tracks, side fin
 
 ## Safety boundaries and license
 
-All reviewers only read along and do not modify files. In Swarm runs, a clear prompt boundary keeps this line, and in Claude the read-only tool list (`Read`, `Grep`, `Glob`) reinforces it; the coordinator leaves production files untouched and at most writes redacted temporary extracts or a dedicated side-plan file in the user's configured plans folder for off-topic side findings. Secrets such as `.env` files, local secret folders, SSH keys, tokens, or passwords stay untouched and are never printed. All plugins come without personal machine paths and run standalone.
+All reviewers only read along and do not modify files. In Swarm runs, a clear prompt boundary keeps this line, and in Claude the read-only tool list (`Read`, `Grep`, `Glob`) reinforces it; review runs themselves stay 100% read-only, the coordinator leaves code, configuration, and production files untouched and only writes a missing `Start.md` or appends dated out-of-scope side findings to `Nebenbefund.md` inside an active local project folder after explicit user confirmation (opt-out in one sentence, never auto-staged/committed in Git; plus optional redacted temporary extracts). Secrets such as `.env` files, local secret folders, SSH keys, tokens, or passwords stay untouched and are never printed or written into `Start.md`/`Nebenbefund.md`. All plugins come without personal machine paths and run standalone.
 
 A shared bilingual HTML overview page for GitHub Pages will follow under [docs/](docs/README.md). Privacy notices are provided in [PRIVACY.en.md](PRIVACY.en.md) and [PRIVACY.md](PRIVACY.md), and all releases and version updates are tracked in [CHANGELOG.md](CHANGELOG.md). The whole package is released under the MIT License ([LICENSE](LICENSE)) and may be freely used, shared, and adapted to other AI platforms.

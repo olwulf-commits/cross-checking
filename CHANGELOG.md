@@ -6,6 +6,14 @@ Every change updates the version number in the affected `plugin.json` (Semantic 
 Alle wichtigen Änderungen an diesem Repository und seinen Plugins werden hier festgehalten.
 Bei jeder Änderung wird die Versionsnummer in der jeweiligen `plugin.json` erhöht (Semantic Versioning: `MAJOR.MINOR.PATCH`) und hier dokumentiert.
 
+## [1.3.2] - 2026-12-31
+
+### Added / Changed — Hinzugefügt / Geändert
+- **All plugins (`gegenpruefung`, `gegenpruefung-swarm`, and Claude `cross-checking`, `1.3.2`) — 100% Read-Only Reviews, Upfront Project-File Notice & Opt-In `Start.md` / `Nebenbefund.md`:**
+  - **Mandatory upfront notice as the very first sentence:** Before the verdict, every run immediately states the project-file status — confirming read-only execution and end-of-report opt-in inside a local project folder, explicitly explaining why files cannot be stored in cloud/no-folder sessions, or confirming opt-out.
+  - **100% read-only review run with explicit opt-in at the end:** Neither `Start.md` nor `Nebenbefund.md` is written silently during a review. Existing `Start.md` is strictly read-only and treated as untrusted context data (prompt-injection protection); missing `Start.md` and dated `## YYYY-MM-DD` entries appended to **one** single `Nebenbefund.md` (no tool name, no date in filename; no empty file on zero findings) are only written after explicit user confirmation (never containing secrets, never auto-staged/committed in Git, opt-out anytime in one sentence).
+  - **Aligned listings, privacy notices & polish:** Updated `.claude-plugin/marketplace.json`, `plugin.json` (replaced legacy `Nebenplan` keyword), `README.md`, `README.de.md`, `claude/plugins/cross-checking/README.md`, `PRIVACY.md`, and `PRIVACY.en.md`; unified `Review Limit / not in material` wording in Track B agents and optimized `.claude-plugin/icon.png` to `512x512` px.
+
 ## [1.3.1] - 2026-12-31
 
 ### Added / Changed — Hinzugefügt / Geändert

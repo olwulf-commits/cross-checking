@@ -8,7 +8,15 @@ Ein separater Agent entwickelt unabhängig mehrere offene Fragen und Gegenfragen
 
 Die 2-Spuren-Gegenprüfung lässt sich universell für wirklich alles einsetzen: Texte, Artikel, Recherchen, Videos, Musik, Sprache, Usability, Konfigurationen, Pläne, Skills, Plugins, Code und allgemeine Alltagsthemen.
 
-Am besten wirkt das Plugin im gegenseitigen Arbeiten: Gib beim Start gern eigene Schwerpunkte mit (etwa Logik, Zusammenhänge, Sinn oder Zielerfüllung). Nebenbefunde am Material werden in jeder Prüfung verpflichtend getrennt vom Haupturteil ausgegeben; passen sie nicht direkt zum aktuellen Thema, werden sie für später genannt und direkt in eine eigene Nebenplan-Datei geschrieben.
+Am besten wirkt das Plugin im gegenseitigen Arbeiten: Gib beim Start gern eigene Schwerpunkte mit (etwa Logik, Zusammenhänge, Sinn oder Zielerfüllung). Nebenbefunde am Material werden in jeder Prüfung verpflichtend getrennt vom Haupturteil ausgegeben.
+
+## Projektdateien `Start.md` und `Nebenbefund.md` (100 % rein lesend, erst nach Rückfrage)
+
+Jeder Prüflauf bleibt vollständig rein lesend — es wird nichts ungefragt geschrieben. Gleich als erster Satz ganz am Anfang jeder Ausgabe erklärt der Koordinator kurz den Status der beiden optionalen Merkdateien (Code- und Produktivdateien bleiben immer unangetastet, alle Prüfer arbeiten strikt nur lesend):
+
+- **Warum `Start.md`:** Hält offenen Projektkontext und Aufgaben kurz fest, damit auch ein frischer Chat sofort weiß, worum es geht. Eine vorhandene `Start.md` wird vorab nur gelesen, niemals überschrieben und strikt als bloße Daten behandelt (Prompt-Injection-Schutz). Fehlt sie, fragt der Koordinator erst am Ende des Berichts, ob er sie anlegen darf.
+- **Warum `Nebenbefund.md`:** Sammelt projektbezogene Funde außerhalb des Hauptauftrags in **einer** festen Datei im selben Projektordner (ohne Werkzeugnamen und ohne Datum im Dateinamen). Nach deiner Freigabe hängt jeder Lauf mit Funden einen Abschnitt mit aktuellem Datum (`## YYYY-MM-DD`) hinten an; bei 0 Funden entsteht keine leere Datei.
+- **Kein Projektordner (z. B. Cloud) & Abschalten in einem Satz:** Liegt kein beschreibbarer Projektordner vor, meldet der Koordinator das direkt im ersten Satz ganz oben, legt nichts an und gibt Nebenbefunde unten zum Kopieren aus. Im lokalen Projektordner fragt er erst am Ende („Geschrieben wurde noch nichts — soll ich das jetzt eintragen?“); mit einem Satz wie „keine Dateien anlegen“ schaltest du das Angebot jederzeit komplett ab. In Git-Projekten werden beide Dateien niemals eigenmächtig gestaged oder committed (bei Bedarf in `.gitignore` aufnehmen).
 
 ## Die 4 Prüfschritte in Spur A
 
