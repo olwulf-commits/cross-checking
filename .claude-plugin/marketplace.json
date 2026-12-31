@@ -1,6 +1,6 @@
 {
   "name": "cross-checking",
-  "description": "Part of the QuellPass tool suite: AI cross-checking plugin (2-track & 4-track ABCD) with five strictly read-only review subagents, non-destructive local checks, and optional opt-in project notes (Start.md & Nebenbefund.md)",
+  "description": "Part of the QuellPass tool suite: AI cross-checking plugin (2-track & 4-track ABCD) with five strictly read-only review subagents, non-destructive local checks, and optional opt-in project Markdown notes (Start & Nebenbefund)",
   "owner": {
     "name": "Olaf Wulf"
   },
@@ -8,7 +8,7 @@
     {
       "name": "cross-checking",
       "source": "./claude/plugins/cross-checking",
-      "description": "Part of the QuellPass tool suite: 2-track (all topics) and 4-track ABCD AI cross-checking with five strictly read-only subagents and non-destructive local checks. Writes no project files during reviews, opens with an upfront project-file status notice, and only creates a missing Start.md or appends dated Nebenbefund.md entries in a local project folder after explicit user confirmation (copy-ready chat block without a local folder)"
+      "description": "Part of the QuellPass tool suite: 2-track (all topics) and 4-track ABCD AI cross-checking with five strictly read-only subagents and non-destructive local checks. Writes no project files during reviews, opens with an upfront project-file status notice, and only creates a missing Start Markdown file or appends dated entries to the Nebenbefund Markdown file in a local project folder after explicit user confirmation (copy-ready chat block without a local folder)"
     }
   ]
 }
