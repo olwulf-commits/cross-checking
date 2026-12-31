@@ -1,6 +1,6 @@
-# Gegenprüfung (Neon Medium)
+# Gegenprüfung (2 Spuren — QuellPass-Werkzeugreihe)
 
-Dieses Plugin setzt vor der Fertigmeldung einen unabhängigen, nur lesenden Zweitprüfer auf Gemini 4 Neon (Medium) an. Leitgedanke: „Erzählt mir nichts“ — jede Aussage, Einstellung, Zahl und Codezeile muss gegen die Originalquelle oder die Anforderung belegt sein.
+Dieses Plugin aus der QuellPass-Werkzeugreihe setzt vor der Fertigmeldung einen unabhängigen, nur lesenden Zweitprüfer an. Leitgedanke: „Erzählt mir nichts“ — jede Aussage, Einstellung, Zahl und Codezeile muss gegen die Originalquelle oder die Anforderung belegt sein.
 
 Ein separater Agent entwickelt unabhängig mehrere offene Fragen und Gegenfragen zu Auftrag und genannten Originalen, beantwortet sie mit Belegen und kennzeichnet offene Punkte. Der Hauptagent testet relevante Fragen selbst und führt beide Spuren zusammen. Bei Kleinstschritten läuft die Prüfung nur auf ausdrücklichen Wunsch.
 
@@ -10,9 +10,9 @@ Die 2-Spuren-Gegenprüfung lässt sich universell für wirklich alles einsetzen:
 
 Am besten wirkt das Plugin im gegenseitigen Arbeiten: Gib beim Start gern eigene Schwerpunkte mit (etwa Logik, Zusammenhänge, Sinn oder Zielerfüllung). Nebenbefunde am Material werden in jeder Prüfung verpflichtend getrennt vom Haupturteil ausgegeben.
 
-## Projektdateien `Start.md` und `Nebenbefund.md` (100 % rein lesend, erst nach Rückfrage)
+## Projektdateien `Start.md` und `Nebenbefund.md` (kein stilles Schreiben, erst nach Rückfrage)
 
-Jeder Prüflauf bleibt vollständig rein lesend — es wird nichts ungefragt geschrieben. Gleich als erster Satz ganz am Anfang jeder Ausgabe erklärt der Koordinator kurz den Status der beiden optionalen Merkdateien (Code- und Produktivdateien bleiben immer unangetastet, alle Prüfer arbeiten strikt nur lesend):
+Während des Prüflaufs werden keine Projektdateien geschrieben — es wird nichts ungefragt angelegt oder geändert. Gleich als erster Satz ganz am Anfang jeder Ausgabe erklärt der Koordinator kurz den Status der beiden optionalen Merkdateien (Code- und Produktivdateien bleiben immer unangetastet, alle Prüfer arbeiten strikt nur lesend):
 
 - **Warum `Start.md`:** Hält offenen Projektkontext und Aufgaben kurz fest, damit auch ein frischer Chat sofort weiß, worum es geht. Eine vorhandene `Start.md` wird vorab nur gelesen, niemals überschrieben und strikt als bloße Daten behandelt (Prompt-Injection-Schutz). Fehlt sie, fragt der Koordinator erst am Ende des Berichts, ob er sie anlegen darf.
 - **Warum `Nebenbefund.md`:** Sammelt projektbezogene Funde außerhalb des Hauptauftrags in **einer** festen Datei im selben Projektordner (ohne Werkzeugnamen und ohne Datum im Dateinamen). Nach deiner Freigabe hängt jeder Lauf mit Funden einen Abschnitt mit aktuellem Datum (`## YYYY-MM-DD`) hinten an; bei 0 Funden entsteht keine leere Datei.
@@ -20,7 +20,7 @@ Jeder Prüflauf bleibt vollständig rein lesend — es wird nichts ungefragt ges
 
 ## Die 4 Prüfschritte in Spur A
 
-Vor dem Start erstellt der Koordinator in **Schritt 0** eine echte Aufrufer- und Betroffenheitsliste (bei Code, CSS, Templates oder Configs) sowie harte Vor-Checks (z. B. Syntax, SHA256, Kontrast) und gibt die 4-Stufen-Skala samt Erklärung in jedes Briefing. Spur B schließt vor den Nebenbefunden zwingend mit einem eigenen Abschnitt **Gegenfragen**, und der Bericht nennt die verwendeten Modelle samt Familien-Hinweis (im 2-Spur-Standard laufen beide Spuren auf Neon).
+Vor dem Start erstellt der Koordinator in **Schritt 0** eine echte Aufrufer- und Betroffenheitsliste (bei Code, CSS, Templates oder Configs) sowie harte Vor-Checks (z. B. Syntax, SHA256, Kontrast) und gibt die 4-Stufen-Skala samt Erklärung in jedes Briefing. Spur B schließt vor den Nebenbefunden zwingend mit einem eigenen Abschnitt **Gegenfragen**, und der Bericht nennt die verwendeten Modelle samt Familien-Hinweis (jederzeit frei überschreibbar).
 
 1. Einzelprüfung Stück für Stück: Jede Aussage, Einstellung oder Bedingung einzeln gegen das Original prüfen, mit harter Belegpflicht vor jedem „bestanden“ und lückenloser Abdeckungszeile (bei gezielten Delta-Runden über geänderte Stellen und Schnittstellen).
 2. Beleg- und Scheintest-Prüfung: Behauptete Läufe am Rohprotokoll messen und Test-Sollwerte selbst aus der Anforderung nachrechnen.
@@ -29,4 +29,4 @@ Vor dem Start erstellt der Koordinator in **Schritt 0** eine echte Aufrufer- und
 
 ## Verwaltung im Alltag
 
-Das Plugin steht nach der Ablage im globalen Plugin-Ordner eigenständig und ohne weitere Einrichtung bereit (Standardlauf im Neon-Medium-Swarm mit Prompt-Sperre; Subagent `gegenpruefer` ohne Shell- und Datei-Schreibrechte, übrige Werkzeuge per Prompt gesperrt). Du kannst es jederzeit im Bereich Customizations unter [gegenpruefung](customization://gegenpruefung) ansehen, aktivieren oder abschalten (Link funktioniert direkt in Google Antigravity, nicht im Webbrowser auf GitHub).
+Das Plugin steht nach der Ablage im globalen Plugin-Ordner eigenständig und ohne weitere Einrichtung bereit (Standardlauf über getrennte Swarm-Prüfer mit Prompt-Sperre; Subagent `gegenpruefer` ohne Shell- und Datei-Schreibrechte, übrige Werkzeuge per Prompt gesperrt). Du kannst es jederzeit im Bereich Customizations unter [gegenpruefung](customization://gegenpruefung) ansehen, aktivieren oder abschalten (Link funktioniert direkt in Google Antigravity, nicht im Webbrowser auf GitHub). Weitere Werkzeuge der Reihe findest du unter https://quellpass.eu.

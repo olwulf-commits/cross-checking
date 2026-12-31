@@ -6,6 +6,13 @@ Every change updates the version number in the affected `plugin.json` (Semantic 
 Alle wichtigen Änderungen an diesem Repository und seinen Plugins werden hier festgehalten.
 Bei jeder Änderung wird die Versionsnummer in der jeweiligen `plugin.json` erhöht (Semantic Versioning: `MAJOR.MINOR.PATCH`) und hier dokumentiert.
 
+## [1.3.3] - 2026-12-31
+
+### Fixed / Changed — Behoben / Geändert
+- **Restored original approved plugin icons (`1.2.4` / `effca35`):** Restored `claude/plugins/cross-checking/.claude-plugin/icon.png` and both Antigravity `assets/logo.png` copies byte-for-byte (`846,821` bytes) to match the live Claude-approved icon without triggering directory image-change blocks.
+- **Eliminated read-only wording contradictions & temporary-file writes in Claude:** Removed temporary-file mentions from Claude skills and inner README (pre-check outputs pass directly inside the neutral briefing) and replaced blanket `100% read-only` / `runs read-only` phrases with precise, consistent descriptions distinguishing strictly read-only subagents from optional, user-confirmed `Start.md`/`Nebenbefund.md` writes.
+- **QuellPass branding, unified `https://quellpass.eu` URL, expanded search keywords & 3-step reuse guide:** Unified homepage and overview links to `https://quellpass.eu`, added **QuellPass** suite branding and 22 bilingual Claude keywords, removed internal model codenames from public titles/descriptions/prompts, deleted the obsolete `docs/` placeholder folder, and added a plain 3-step reuse guide (English & German) for Cursor, Codex, Grok, and other AI tools.
+
 ## [1.3.2] - 2026-12-31
 
 ### Added / Changed — Hinzugefügt / Geändert

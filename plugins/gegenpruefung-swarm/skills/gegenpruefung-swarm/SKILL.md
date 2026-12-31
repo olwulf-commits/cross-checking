@@ -1,10 +1,10 @@
 ---
 name: gegenpruefung-swarm
 description: >-
-  Unabhängige ABCD-Gegenprüfung im Antigravity-Swarm mit vier parallelen Prüfern
-  auf gemischten Modellfamilien (A: Belege/Neon Medium, B: Code & Risiken/Carbon
-  High, C: SEO, Search Console, Duplicate Content, Usability & KI-Verlinkung/Hydrogen
-  XHigh, D: mindestens 3–5 Fragen + 2 Gegenfragen ohne eigene Antworten/Carbon High).
+  Teil der QuellPass-Werkzeugreihe: Unabhängige ABCD-Gegenprüfung im Antigravity-Swarm
+  mit vier parallelen, rein lesenden Prüfern auf gemischten Modellfamilien (A: Belege,
+  B: Code & Risiken, C: SEO, Search Console, Duplicate Content, Usability & KI-Verlinkung,
+  D: mindestens 3–5 Fragen + 2 Gegenfragen ohne eigene Antworten).
   Nutzen bei `/gegenpruefung-swarm` oder dem Custom Agent `gegenpruefung-swarm`.
 ---
 
@@ -20,10 +20,10 @@ Dieser eigenständige Skill koordiniert vier unabhängige, rein lesende Prüfer 
 
 ## Schritt 0 — Vorab-Hinweis, Projektkontext `Start.md`, Vor-Checks & Aufrufer-/Impact-Liste (vor dem Start!)
 
-Bevor du die vier rein lesenden Prüfer startest, kläre zuerst den Projektkontext und sammle echte Vorab-Fakten fürs Briefing. Während der gesamten Prüfung werden **keine** Projektdateien geschrieben (100 % rein lesend):
+Bevor du die vier rein lesenden Prüfer startest, kläre zuerst den Projektkontext und sammle echte Vorab-Fakten fürs Briefing. Während der Prüfung selbst werden **keine** Projektdateien geschrieben:
 - **Projektdateien `Start.md` & `Nebenbefund.md` (beide optional im Projektordner, erst nach Rückfrage/Opt-in):**
   - *Pflicht-Vorab-Satz ganz am Anfang jeder Ausgabe (noch vor dem Prüfergebnis!):*
-    - **Mit aktivem, beschreibbarem Projektordner (sofern nicht vorab abgeschaltet):** „Vorab zu den Projektdateien: Die Prüfung läuft rein lesend, es wird noch nichts geschrieben. Eine vorhandene `Start.md` wird als Kontext gelesen; nach dem Bericht folgt die Frage, ob eine fehlende `Start.md` angelegt bzw. Nebenbefunde in `Nebenbefund.md` ergänzt werden sollen (jederzeit in einem Satz abschaltbar).“
+    - **Mit aktivem, beschreibbarem Projektordner (sofern nicht vorab abgeschaltet):** „Vorab zu den Projektdateien: Während der Prüfung wird noch nichts geschrieben. Eine vorhandene `Start.md` wird als Kontext gelesen; nach dem Bericht folgt die Frage, ob eine fehlende `Start.md` angelegt bzw. Nebenbefunde in `Nebenbefund.md` ergänzt werden sollen (jederzeit in einem Satz abschaltbar).“
     - **Ohne aktiven Projektordner (z. B. Cloud/Browser-Chat, isolierter Schnipsel, schreibgeschützter Ordner oder rohes Home-/System-/Temp-Stammverzeichnis):** „Vorab zu den Projektdateien: Laut Prüfregel können im Projektordner `Start.md` (Kontext) und `Nebenbefund.md` (Nebenbefunde) geführt werden. Ohne lokalen Projektordner (z. B. in der Cloud) ist das nicht möglich — es werden keine Dateien angelegt und Nebenbefunde stehen unten zum Kopieren bereit.“
     - **Bei vorab erfolgter Abschaltung** (z. B. „keine Dateien anlegen“ / „ohne Start.md und Nebenbefund.md“): „Vorab zu den Projektdateien: Auf Wunsch werden weder `Start.md` noch `Nebenbefund.md` angelegt.“
   - *Warum es beide Dateien gibt:* `Start.md` hält offenen Projektkontext und Aufgaben kurz fest, damit auch ein frischer Chat sofort im Bild ist. `Nebenbefund.md` sammelt projektbezogene Funde außerhalb des Hauptauftrags in **einer** einzigen Datei im selben Projektordner (ohne Werkzeugnamen und ohne Datum im Dateinamen; jeder freigegebene Eintrag hängt mit aktuellem Datum `## YYYY-MM-DD` hinten an), statt das Haupturteil zu verwässern oder viele Einzeldateien zu verstreuen.
@@ -106,7 +106,7 @@ Prüfe bei wiederholten Läufen im selben Chat zuerst per `swarm(action: "status
    - Prüfe alle kritischen Befunde (`Blocker`/`Mangel`) aus Spur A, B und C selbst am Original und ergänze bei technischen Themen geeignete praktische Prüfungen (z. B. Syntax-, Schema- oder Laufzeittests).
    - Prüfe und beantworte **jede Frage und jede Gegenfrage aus Spur D** direkt am Original mit Beleg (oder markiere sie ehrlich als `Prüfgrenze / nicht im Material` bzw. `offen` mit Grund).
 6. **Kompakte Meldung an den Nutzer (Alltagssprache):**
-   - **Ganz oben als erster Satz (noch vor dem Gesamturteil!):** Gib den passenden Vorab-Hinweis zu den Projektdateien aus Schritt 0 aus (lokaler Projektordner mit 100-%-Read-Only-Zusicherung und Opt-in-Ankündigung, fehlender Projektordner/Cloud oder Abschaltung).
+   - **Ganz oben als erster Satz (noch vor dem Gesamturteil!):** Gib den passenden Vorab-Hinweis zu den Projektdateien aus Schritt 0 aus (lokaler Projektordner mit Hinweis, dass während der Prüfung nichts geschrieben wird, und Opt-in-Ankündigung, fehlender Projektordner/Cloud oder Abschaltung).
    - **Direkt danach das Gesamturteil nach 4-Stufen-Skala:** `ABGELEHNT` (sobald mind. 1 `Blocker` oder `Mangel` belegt ist), `OFFEN` (0 `Blocker`/`Mangel`, aber mind. 1 fehlender Pflichtbeleg `offen` oder unvollständige Spur), sonst `ABGENOMMEN` (reine `Hinweise` innerhalb aller Grenzen und sauber ausgewiesene `Prüfgrenzen / nicht im Material` blockieren `ABGENOMMEN` nicht). Nenne direkt darunter transparent die tatsächlich je Spur gelaufenen Modelle **samt Modellfamilie**; liefen durch Nutzerwahl oder Ausfall-Fallback alle Spuren auf derselben Modellfamilie, ergänze 1 kurzen Hinweis, dass getrennte Kontexte zwar Abschreiben verhindern, gemeinsame blinde Flecken derselben Familie aber möglich bleiben und bei wichtigen Entscheidungen ein Quercheck durch eine andere KI-Familie hilft.
    - **Dann alle Blocker, Mängel und echten offenen Pflichtpunkte** einzeln als kurze Stichpunkte oder Tabelle mit Fundstelle (`Datei:Zeile`), Schweregrad und Spur (A/B/C/D) — getrennt von harmlosen `Hinweisen` und `Prüfgrenzen`.
    - **Auswirkungen auf andere Dateien & Bereiche (Tellerrand-Impact):** Bei Code/CSS/Templates kurz auflisten, welche anderen Dateien/Bereiche mitbetroffen sind (aus Schritt 0 + Spur B/C).
