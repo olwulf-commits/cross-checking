@@ -6,6 +6,11 @@ Every change updates the version number in the affected `plugin.json` (Semantic 
 Alle wichtigen Änderungen an diesem Repository und seinen Plugins werden hier festgehalten.
 Bei jeder Änderung wird die Versionsnummer in der jeweiligen `plugin.json` erhöht (Semantic Versioning: `MAJOR.MINOR.PATCH`) und hier dokumentiert.
 
+## [1.3.6] - 2027-01-01
+
+### Fixed — Behoben
+- **Shortened Claude `description` under the 500-character app loader limit (`477` chars):** Trimmed `description` in `claude/plugins/cross-checking/.claude-plugin/plugin.json` and `.claude-plugin/marketplace.json` from 619/523 characters to 477 characters while keeping every action disclosure intact so the Claude app can load and install the new release directly from the catalog.
+
 ## [1.3.5] - 2026-12-31
 
 ### Changed / Fixed — Geändert / Behoben

@@ -8,7 +8,7 @@
     {
       "name": "cross-checking",
       "source": "./claude/plugins/cross-checking",
-      "description": "Part of the QuellPass tool suite: 2-track (all topics) and 4-track ABCD AI cross-checking with five strictly read-only subagents and non-destructive local checks. Shows a live progress checklist, writes no project files during reviews, opens with a scannable 2-line verdict banner and project-file status notice, and only creates a missing Start Markdown file or appends dated entries to the Nebenbefund Markdown file in a local project folder after explicit user confirmation (copy-ready chat block without a local folder)"
+      "description": "Part of the QuellPass tool suite: AI cross-checking in 2 tracks (all topics) or 4 ABCD tracks (evidence, code/risks, SEO/usability/AI visibility, unanswered counter-questions). Five strictly read-only subagents plus non-destructive local checks. Shows a live checklist and a 2-line verdict banner. Writes no project files during reviews; only after explicit confirmation does it create a Start Markdown file or append to the Nebenbefund Markdown file in a local project folder."
     }
   ]
 }

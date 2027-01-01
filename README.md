@@ -32,7 +32,7 @@ Both plugins have a clear role so you can pick the right tool for the task at ha
 | How to start | `/gegenpruefung` | `/gegenpruefung-swarm` or custom agent `gegenpruefung-swarm` |
 | Review tracks | Track A (evidence), Track B (general open questions & counter-questions) | Track A (evidence), Track B (code & risks), Track C (SEO, Search Console, usability & AI citation readiness), Track D (at least 5 questions, 3 for small/delta reviews + 2 counter-questions without answers) — mixed model families by default |
 | Resource usage | Light | Noticeably more time and quota |
-| Version | `1.3.5` | `1.3.5` |
+| Version | `1.3.6` | `1.3.6` |
 | Details | [plugins/gegenpruefung](plugins/gegenpruefung/README.md) | [plugins/gegenpruefung-swarm](plugins/gegenpruefung-swarm/README.md) |
 
 ## Plain language, side findings, and Tracks C and D

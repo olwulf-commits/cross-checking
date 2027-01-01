@@ -32,7 +32,7 @@ Beide Plugins haben eine klare Rolle, damit du je nach Aufgabe das passende Werk
 | Start | `/gegenpruefung` | `/gegenpruefung-swarm` oder Custom Agent `gegenpruefung-swarm` |
 | Prüfspuren | Spur A (Belege), Spur B (allgemeine offene Fragen & Gegenfragen) | Spur A (Belege), Spur B (Code & Risiken), Spur C (SEO, Search Console, Usability & KI-Sichtbarkeit), Spur D (mind. 5 Fragen, kleine/Delta-Läufe mind. 3 + 2 Gegenfragen ohne Antworten) — im Standard auf gemischten Modellfamilien |
 | Verbrauch | Sparsam | Spürbar mehr Zeit und Kontingent |
-| Version | `1.3.5` | `1.3.5` |
+| Version | `1.3.6` | `1.3.6` |
 | Details | [plugins/gegenpruefung](plugins/gegenpruefung/README.md) | [plugins/gegenpruefung-swarm](plugins/gegenpruefung-swarm/README.md) |
 
 ## Alltagssprache, Nebenbefunde und die Spuren C und D
