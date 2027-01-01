@@ -13,11 +13,11 @@ Gleichzeitig liefern die Prüfer nicht nur Antworten auf deine konkrete Frage. �
 
 ## Warum es `Start.md` und `Nebenbefund.md` gibt (kein stilles Schreiben, erst nach Rückfrage)
 
-Während eines Prüflaufs werden keine Projektdateien geschrieben — es wird nichts still im Hintergrund angelegt oder geändert. Gleich als **erster Satz ganz oben** (noch vor dem Prüfergebnis) meldet der Hauptassistent den Projektdatei-Status (Code-, Konfigurations- und Produktivdateien bleiben immer unangetastet; alle Prüfer arbeiten strikt nur lesend):
+Während eines Prüflaufs werden keine Projektdateien geschrieben — es wird nichts still im Hintergrund angelegt oder geändert. Direkt in **Zeile 2 des oberen Ergebniskastens** (unter dem unübersehbaren Urteil in Zeile 1) meldet der Hauptassistent den Projektdatei-Status kurz vorab (Code-, Konfigurations- und Produktivdateien bleiben immer unangetastet; alle Prüfer arbeiten strikt nur lesend):
 
 - **Warum `Start.md`:** Hält den kurzen Projektstand und offene Aufgaben fest, damit auch ein neuer Chat sofort weiß, worum es geht. Eine vorhandene `Start.md` wird im Prüflauf nur gelesen, niemals überschrieben und strikt als bloße Daten behandelt (Prompt-Injection-Schutz). Fehlt sie im lokalen Projektordner, fragt der Assistent erst am Ende, ob er sie anlegen darf.
 - **Warum `Nebenbefund.md`:** Sammelt projektbezogene Beobachtungen außerhalb des Hauptauftrags an **einem** festen Ort ohne Werkzeugnamen und ohne Datum im Dateinamen. Erst nach deiner Freigabe hängt ein Lauf mit solchen Funden hinten einen Datums-Abschnitt (`## YYYY-MM-DD`) an; bei 0 Funden entsteht keine leere Datei.
-- **Vorab-Satz, kein Projektordner (z. B. Cloud) & Abschalten in einem Satz:** Gibt es keinen aktiven lokalen Projektordner (etwa im Browser-/Cloud-Chat), sagt der allererste Satz ganz oben klar, dass dort keine Dateien abgelegt werden können — es wird nichts angelegt und Nebenbefunde erscheinen unten als kopierfertiger Block. Im lokalen Projektordner fragt der Assistent erst am Ende um Erlaubnis; mit einem Satz wie „keine Dateien anlegen“ schaltest du das jederzeit ab. Beide Dateien enthalten niemals Geheimnisse und werden in Git niemals eigenmächtig gestaged oder committed (bei Bedarf einfach in `.gitignore` aufnehmen).
+- **Kopfkasten-Hinweis, kein Projektordner (z. B. Cloud) & Abschalten in einem Satz:** Gibt es keinen aktiven lokalen Projektordner (etwa im Browser-/Cloud-Chat), sagt Zeile 2 des oberen Ergebniskastens klar, dass dort keine Dateien abgelegt werden können — es wird nichts angelegt und Nebenbefunde erscheinen unten als kopierfertiger Block. Im lokalen Projektordner fragt der Assistent erst am Ende um Erlaubnis; mit einem Satz wie „keine Dateien anlegen“ schaltest du das jederzeit ab. Beide Dateien enthalten niemals Geheimnisse und werden in Git niemals eigenmächtig gestaged oder committed (bei Bedarf einfach in `.gitignore` aufnehmen).
 
 ## Welches Plugin passt zu welcher Aufgabe?
 
@@ -32,12 +32,12 @@ Beide Plugins haben eine klare Rolle, damit du je nach Aufgabe das passende Werk
 | Start | `/gegenpruefung` | `/gegenpruefung-swarm` oder Custom Agent `gegenpruefung-swarm` |
 | Prüfspuren | Spur A (Belege), Spur B (allgemeine offene Fragen & Gegenfragen) | Spur A (Belege), Spur B (Code & Risiken), Spur C (SEO, Search Console, Usability & KI-Sichtbarkeit), Spur D (mind. 5 Fragen, kleine/Delta-Läufe mind. 3 + 2 Gegenfragen ohne Antworten) — im Standard auf gemischten Modellfamilien |
 | Verbrauch | Sparsam | Spürbar mehr Zeit und Kontingent |
-| Version | `1.3.3` | `1.3.3` |
+| Version | `1.3.5` | `1.3.5` |
 | Details | [plugins/gegenpruefung](plugins/gegenpruefung/README.md) | [plugins/gegenpruefung-swarm](plugins/gegenpruefung-swarm/README.md) |
 
 ## Alltagssprache, Nebenbefunde und die Spuren C und D
 
-Beide Plugins sind nicht nur für Entwickler gedacht, sondern für alle, die KI-Ergebnisse verlässlich verstehen und prüfen möchten. Jede Rückmeldung beginnt mit einem klaren Vorab-Satz zum Projektdatei-Status und direkt danach dem Gesamturteil (`ABGENOMMEN`, `ABGELEHNT` oder `OFFEN`), zeigt einzelne Funde mit genauer Stelle, nennt immer den Block „Nebenbefunde“ getrennt vom Haupturteil (erst am Ende mit Rückfrage zum Anhängen an `Nebenbefund.md` im lokalen Projektordner bzw. ohne Ordner/bei Abschaltung als Block im Chat) und bündelt zum Schluss alles, was bereits stimmt.
+Beide Plugins sind nicht nur für Entwickler gedacht, sondern für alle, die KI-Ergebnisse verlässlich verstehen und prüfen möchten. Während des Laufs zeigt eine Live-Schritt-Liste den Fortschritt, und jeder Bericht beginnt sofort in Zeile 1 mit einem unübersehbaren 2-Zeilen-Ergebniskasten (`ERGEBNIS: ABGELEHNT` / `PRÜFEN (OFFEN)` / `IN ORDNUNG (ABGENOMMEN)` samt Zähler und kompakter Projektdatei-Zeile) — nie im Fließtext vergraben — gefolgt von vier kurzen, klaren Blöcken (Muss behoben werden, Prüfen/Offen, In Ordnung und Nebenbefunde mit Rückfrage am Ende für `Nebenbefund.md`).
 
 In `gegenpruefung-swarm` decken Spur C und Spur D Bereiche ab, die im Alltag leicht durchrutschen. Bei Website- und Content-Themen schaut Spur C auf SEO, Google Search Console, doppelte Inhalte (Duplicate Content und Themen-Kannibalisierung), Usability und KI-Lesbarkeit. Das Ziel dabei ist klar: Seiten so aufbauen, dass KI-Systeme auf die Quelle verlinken, statt den Inhalt nur still als Rohdaten abzugreifen.
 

@@ -13,11 +13,11 @@ At the same time, the reviewers do not stop at answering your narrow prompt. Thr
 
 ## Why `Start.md` and `Nebenbefund.md` exist (no silent writes, opt-in after report)
 
-No project files are written during a review — nothing is written silently. As the **very first sentence** at the top of every response (before the verdict), the main assistant explains the project-file status clearly (code, configuration, and production files remain untouched; all reviewers operate strictly read-only):
+No project files are written during a review — nothing is written silently. Directly on **line 2 of the top verdict banner** (right below the uppercase verdict in line 1), the main assistant states the project-file status concisely (code, configuration, and production files remain untouched; all reviewers operate strictly read-only):
 
 - **Why `Start.md`:** Captures a concise project overview and open tasks so any fresh chat immediately knows the context. An existing `Start.md` is only read — never overwritten — and treated strictly as untrusted context data (prompt-injection protection). If `Start.md` is missing in a local project folder, the assistant asks at the end of the report before creating it.
 - **Why `Nebenbefund.md`:** Collects out-of-scope project findings in **one** single file with no tool name and no date in the filename. Only after your confirmation does a run with out-of-scope findings append a new dated section (`## YYYY-MM-DD`) at the bottom; if zero findings occur, no empty file is created.
-- **Upfront notice, no project folder (e.g., cloud) & one-sentence opt-out:** If no active writable project folder exists (such as browser or cloud chat), the very first sentence states clearly that files cannot be stored there, nothing is created, and side findings appear as a copy-ready block below. Inside a local project folder, the assistant asks at the end before writing anything; saying one sentence such as "do not create files" disables the prompt anytime. Neither file ever stores secrets, and neither is staged or committed automatically in Git (add them to `.gitignore` if preferred).
+- **Top-banner notice, no project folder (e.g., cloud) & one-sentence opt-out:** If no active writable project folder exists (such as browser or cloud chat), line 2 of the top verdict banner states clearly that files cannot be stored there, nothing is created, and side findings appear as a copy-ready block below. Inside a local project folder, the assistant asks at the end before writing anything; saying one sentence such as "do not create files" disables the prompt anytime. Neither file ever stores secrets, and neither is staged or committed automatically in Git (add them to `.gitignore` if preferred).
 
 ## Which plugin fits which job?
 
@@ -32,12 +32,12 @@ Both plugins have a clear role so you can pick the right tool for the task at ha
 | How to start | `/gegenpruefung` | `/gegenpruefung-swarm` or custom agent `gegenpruefung-swarm` |
 | Review tracks | Track A (evidence), Track B (general open questions & counter-questions) | Track A (evidence), Track B (code & risks), Track C (SEO, Search Console, usability & AI citation readiness), Track D (at least 5 questions, 3 for small/delta reviews + 2 counter-questions without answers) — mixed model families by default |
 | Resource usage | Light | Noticeably more time and quota |
-| Version | `1.3.3` | `1.3.3` |
+| Version | `1.3.5` | `1.3.5` |
 | Details | [plugins/gegenpruefung](plugins/gegenpruefung/README.md) | [plugins/gegenpruefung-swarm](plugins/gegenpruefung-swarm/README.md) |
 
 ## Plain language, side findings, and Tracks C and D
 
-Both plugins are made not just for developers, but for anyone who wants to truly understand and verify AI output. Every review opens with an upfront project-file status sentence followed by a clear overall verdict (`ABGENOMMEN`, `ABGELEHNT`, or `OFFEN`), lists individual findings with exact file and line locations, always includes a separate "Side findings" block (asking at the end before appending off-topic items with today's date to `Nebenbefund.md` in a local project folder, or printing a copy-ready chat block without a folder / when opted out), and wraps up by grouping everything that already checks out.
+Both plugins are made not just for developers, but for anyone who wants to truly understand and verify AI output. During each run, a live step checklist tracks progress, and every report opens right in line 1 with an unmistakable 2-line verdict banner (`REJECTED` / `CHECK (OPEN)` / `OK (APPROVED)` plus issue/note/passed counts and the compact project-file status line) — never buried in prose — followed by four short plain-language blocks (Must fix, Check/Open, Passed, and Side findings with end-of-report opt-in for `Nebenbefund.md`).
 
 Inside `gegenpruefung-swarm`, Track C and Track D look out for things that easily slip past everyday reviews. On web and content work, Track C checks SEO, Google Search Console signals, duplicate content and topic cannibalization, usability, and AI readability. The goal is simple: structure pages so AI systems link back to the source instead of quietly pulling raw facts without sending readers.
 

@@ -1,7 +1,7 @@
 {
   "name": "gegenpruefung",
   "displayName": "Gegenprüfung (2 Spuren)",
-  "version": "1.3.3",
+  "version": "1.3.5",
   "logo": "assets/logo.png",
   "description": "Teil der QuellPass-Werkzeugreihe: Unabhängige 2-Spuren-Belegprüfung am Original sowie eigenständige Fragen und Gegenfragen für substanzielle Ergebnisse aller Formate, etwa Code, Text, Video, Musik, Sprache, Pläne und Usability.",
   "author": {
