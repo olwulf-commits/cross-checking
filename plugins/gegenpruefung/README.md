@@ -1,4 +1,4 @@
-# Gegenprüfung (2 Spuren — QuellPass-Werkzeugreihe)
+# Cross-Checking — Gegenprüfung (2 Spuren, Version 1.3.8 — QuellPass-Werkzeugreihe)
 
 Dieses Plugin aus der QuellPass-Werkzeugreihe setzt vor der Fertigmeldung einen unabhängigen, nur lesenden Zweitprüfer an — gedacht für die gründliche Prüfung **eigener Projekte, Websites, Texte, Pläne und Code-Änderungen** (jeder kann es auf seinen eigenen Projekten einsetzen). Leitgedanke: „Erzählt mir nichts“ — jede Aussage, Einstellung, Zahl und Codezeile muss gegen die Originalquelle oder die Anforderung belegt sein.
 

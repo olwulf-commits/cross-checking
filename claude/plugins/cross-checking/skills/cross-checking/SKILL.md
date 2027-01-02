@@ -1,6 +1,7 @@
 ---
-name: cross-checking
-description: Part of the QuellPass tool suite: independent 2-track cross-checking for your own projects, websites, texts, plans, configs, and code. Uses two strictly read-only subagents (Track A evidence & targeted read-only public URL checks, Track B short 1-sentence open questions & counter-questions), a hard stop-gate before any active testing, a compact top status table, topic-merged findings, and opt-in local Start/Nebenbefund Markdown files.
+name: "cross-checking"
+description: "Part of the QuellPass tool suite: independent 2-track cross-checking for your own code, texts, plans, configs, and websites. Uses two read-only subagents (Track A evidence & single URL checks, Track B short 1-sentence questions & counter-questions), a hard stop-gate before active testing, a compact top status table, topic-merged findings, and opt-in local Start/Nebenbefund notes."
+
 ---
 
 # Cross-Checking (2-Track Review with Read-Only Subagents)

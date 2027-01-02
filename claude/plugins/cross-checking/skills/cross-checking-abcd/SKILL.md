@@ -1,6 +1,7 @@
 ---
-name: cross-checking-abcd
-description: Part of the QuellPass tool suite: independent 4-track ABCD cross-checking for your own projects, websites, SEO structures, plans, and code. Uses four read-only subagents (A evidence & targeted read-only public URL checks, B code/risks, C SEO/Search Console/duplicate content/usability/AI visibility, D short 1-sentence triangulation questions & counter-questions without answers), a hard stop-gate before any active testing, a compact top status table, a scannable Track D answer table, topic-merged findings, and opt-in local Start/Nebenbefund Markdown files.
+name: "cross-checking-abcd"
+description: "Part of the QuellPass tool suite: independent 4-track ABCD cross-checking for your own websites, SEO, plans, and code. Uses four read-only subagents (A evidence & single URL checks, B code/risks, C SEO/Search Console/usability/AI visibility, D short 1-sentence unanswered questions), a stop-gate before active testing, a top status table, a Track D answer table, and opt-in project notes."
+
 ---
 
 # Cross-Checking ABCD (4-Track Review Bench with Read-Only Subagents)

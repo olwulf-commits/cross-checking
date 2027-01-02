@@ -1,6 +1,6 @@
 ---
-name: gegenpruefung
-description: Unabhängige 2-Spuren-Gegenprüfung für eigene Projekte aller Formate (Code, Websites, Text, Video, Musik, Sprache, Pläne, Usability) — 100 % rein lesend inkl. gezieltem Einzelabruf genannter öffentlicher URLs und hartem Stopp-Gate vor jedem aktiven Testen. Bei ausdrücklichem Auftrag immer verwenden.
+name: "gegenpruefung"
+description: "Unabhängige 2-Spuren-Gegenprüfung für eigene Projekte aller Formate (Code, Websites, Text, Video, Musik, Sprache, Pläne, Usability) — 100 % rein lesend inkl. gezieltem Einzelabruf genannter öffentlicher URLs und hartem Stopp-Gate vor jedem aktiven Testen. Bei ausdrücklichem Auftrag immer verwenden."
 ---
 
 # Gegenprüfung (2 Spuren — Belege & unabhängige Fragen)

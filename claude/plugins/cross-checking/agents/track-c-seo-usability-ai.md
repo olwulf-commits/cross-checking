@@ -1,9 +1,9 @@
 ---
-name: track-c-seo-usability-ai
-description: Strict read-only Track C reviewer for 4-track ABCD cross-checking focused on SEO, Google Search Console signals, duplicate content, usability, plain language, and AI search visibility & citation readiness, with targeted read-only inspection of user-named public URLs.
-model: opus
+name: "track-c-seo-usability-ai"
+description: "Strict read-only Track C reviewer for 4-track ABCD cross-checking focused on SEO, Google Search Console signals, duplicate content, usability, plain language, and AI search visibility & citation readiness, with targeted read-only inspection of user-named public URLs."
+model: "opus"
 tools: ["Read", "Grep", "Glob", "WebFetch"]
-color: green
+color: "green"
 ---
 
 # Track C — SEO, Search Console, Usability & AI Visibility (4-Track ABCD Mode, Read-Only)

@@ -1,4 +1,4 @@
-# Gegenprüfung Swarm (ABCD — QuellPass-Werkzeugreihe)
+# Cross-Checking ABCD — Gegenprüfung Swarm (Version 1.3.8 — QuellPass-Werkzeugreihe)
 
 Dieses eigenständige Antigravity-Plugin aus der QuellPass-Werkzeugreihe startet **vier unabhängige, rein lesende Prüfer gleichzeitig** auf dem Antigravity-Swarm-Board. Es ist für die gründliche Prüfung **eigener Projekte, Websites, Web-Pläne, Texte und Code-Änderungen** gebaut (jeder kann es auf seinen eigenen Projekten einsetzen). Jeder Prüfer hat eine eigene Rolle, eigene Schwerpunkte und läuft im Standard auf gemischten Modellfamilien (jederzeit frei wählbar).
 
@@ -14,7 +14,7 @@ Dieses eigenständige Antigravity-Plugin aus der QuellPass-Werkzeugreihe startet
 
 ## So startest du die Prüfung
 
-- **Als Slash-Befehl im Chat:** Schreibe `/gegenpruefung-swarm` und nenne die Dateien, eigenen Live-URLs, den Plan, den Artikel oder die Änderung, die geprüft werden soll.
+- **Als Slash-Befehl im Chat:** Schreibe `/cross-checking-abcd` (oder `/gegenpruefung-swarm`) und nenne die Dateien, eigenen Live-URLs, den Plan, den Artikel oder die Änderung, die geprüft werden soll.
 - **Als Custom Agent (besonders unabhängig):** Öffne einen neuen Chat und wähle im Agent-Menü direkt `gegenpruefung-swarm` aus.
 - **Verwalten / An- und Ausschalten:** Über die Plugin-Seite [Gegenprüfung Swarm (ABCD)](customization://gegenpruefung-swarm) (Link funktioniert direkt in Google Antigravity, nicht im Webbrowser auf GitHub).
 

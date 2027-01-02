@@ -27,7 +27,7 @@ Im Alltag brauchst du nicht für jede Kleinigkeit das große Besteck. Deshalb gi
 | Start in Claude | `/cross-checking` | `/cross-checking-abcd` |
 | Prüfrollen | Spur A: Belege, Originaltreue & gezielter Online-Einzelabruf<br>Spur B: Kurze 1-Satz-Fragen & eigener Abschnitt Gegenfragen | Spur A: Belege, Originaltreue & Online-Einzelabruf<br>Spur B: Code, Logik, Risiken & Gegenfragen<br>Spur C: SEO, Search Console, Doppeltes, Usability, KI-Verlinkung & Gegenfragen<br>Spur D: Reine 1-Satz-Fragen & Gegenfragen ohne eigene Antworten |
 | Aufwand & Kontingent | Sparsam | Spürbar mehr Zeit und Modell-Kontingent |
-| Version | `1.3.7` | `1.3.7` |
+| Version | `1.3.8` | `1.3.8` |
 | Einzel-Doku | [plugins/gegenpruefung](plugins/gegenpruefung/README.md) | [plugins/gegenpruefung-swarm](plugins/gegenpruefung-swarm/README.md) |
 
 ### Warum Spur C und Spur D im 4er-Lauf den Unterschied machen

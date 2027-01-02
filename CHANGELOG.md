@@ -6,6 +6,11 @@ Every change updates the version number in the affected `plugin.json` (Semantic 
 Alle wichtigen Änderungen an diesem Repository und seinen Plugins werden hier festgehalten.
 Bei jeder Änderung wird die Versionsnummer in der jeweiligen `plugin.json` erhöht (Semantic Versioning: `MAJOR.MINOR.PATCH`) und hier dokumentiert.
 
+## [1.3.8] - 2027-01-02
+
+### Fixed — Behoben
+- **Strict YAML frontmatter quoting, sub-480-character skill descriptions & subfolder version headers:** Quoted all YAML frontmatter fields across Claude and Antigravity skill/agent files for strict YAML 1.2 parsers, trimmed `SKILL.md` frontmatter descriptions under 450 characters, and added explicit version headers (`1.3.8`) across all subfolder READMEs (`0` image bytes changed).
+
 ## [1.3.7] - 2027-01-02
 
 ### Added / Changed — Hinzugefügt / Geändert

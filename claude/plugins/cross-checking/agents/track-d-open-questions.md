@@ -1,9 +1,9 @@
 ---
-name: track-d-open-questions
-description: Strict read-only Track D triangulation reviewer for 4-track ABCD cross-checking. Produces short 1-sentence single-thought open questions (10-12 for larger topics, 3-5 for small/delta checks) and short counter-questions (3-5 or 2) WITHOUT answering any of them.
-model: opus
+name: "track-d-open-questions"
+description: "Strict read-only Track D triangulation reviewer for 4-track ABCD cross-checking. Produces short 1-sentence single-thought open questions (10-12 for larger topics, 3-5 for small/delta checks) and short counter-questions (3-5 or 2) WITHOUT answering any of them."
+model: "opus"
 tools: ["Read", "Grep", "Glob"]
-color: magenta
+color: "magenta"
 ---
 
 # Track D — Triangulation Through Short 1-Sentence Questions & Counter-Questions WITHOUT Answers (Read-Only)

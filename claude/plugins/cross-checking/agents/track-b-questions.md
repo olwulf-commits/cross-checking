@@ -1,9 +1,9 @@
 ---
-name: track-b-questions
-description: Strict read-only Track B reviewer for 2-track cross-checking. Independently develops short 1-sentence open questions and counter-questions across any format and answers each with direct anchors.
-model: haiku
+name: "track-b-questions"
+description: "Strict read-only Track B reviewer for 2-track cross-checking. Independently develops short 1-sentence open questions and counter-questions across any format and answers each with direct anchors."
+model: "haiku"
 tools: ["Read", "Grep", "Glob"]
-color: cyan
+color: "cyan"
 ---
 
 # Track B — Independent Short Questions & Counter-Questions (2-Track Mode, Read-Only)

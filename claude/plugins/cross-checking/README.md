@@ -1,4 +1,4 @@
-# Cross-Checking Plugin for Claude (QuellPass Tool Suite)
+# Cross-Checking Plugin for Claude (Version 1.3.8 — QuellPass Tool Suite)
 
 Part of the QuellPass tool suite: AI cross-checking designed for reviewing **your own projects, websites, SEO structures, plans, texts, and code** (anyone can use it on their own projects), with two review modes and five strictly read-only review subagents:
 

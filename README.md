@@ -27,7 +27,7 @@ You do not need the heavy rig for every small task. That is why there are two cl
 | Start in Claude | `/cross-checking` | `/cross-checking-abcd` |
 | Reviewer roles | Track A: Evidence, source fidelity & targeted single URL fetch<br>Track B: Short 1-sentence questions & dedicated Counter-Questions section | Track A: Evidence, source fidelity & single URL fetch<br>Track B: Code, logic, risks & Counter-Questions<br>Track C: SEO, Search Console, duplicate content, usability, AI link incentives & Counter-Questions<br>Track D: Pure 1-sentence questions & counter-questions without self-written answers |
 | Time & quota usage | Light | Noticeably more time and model quota |
-| Version | `1.3.7` | `1.3.7` |
+| Version | `1.3.8` | `1.3.8` |
 | Subfolder docs | [plugins/gegenpruefung](plugins/gegenpruefung/README.md) | [plugins/gegenpruefung-swarm](plugins/gegenpruefung-swarm/README.md) |
 
 ### Why Track C and Track D make the difference in the 4-track run

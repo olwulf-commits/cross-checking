@@ -1,9 +1,9 @@
 ---
-name: track-b-code-risks
-description: Strict read-only Track B reviewer for 4-track ABCD cross-checking focused on code quality, architecture, logic, edge cases, error paths, server-config context, security, permissions, and side effects.
-model: opus
+name: "track-b-code-risks"
+description: "Strict read-only Track B reviewer for 4-track ABCD cross-checking focused on code quality, architecture, logic, edge cases, error paths, server-config context, security, permissions, and side effects."
+model: "opus"
 tools: ["Read", "Grep", "Glob"]
-color: yellow
+color: "yellow"
 ---
 
 # Track B — Code, Technical Logic & Risks (4-Track ABCD Mode, Read-Only)

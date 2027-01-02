@@ -1,9 +1,9 @@
 ---
-name: track-a-evidence
-description: Strict read-only Track A reviewer for evidence, original-source verification, targeted read-only inspection of user-named public URLs, fake-test detection, and scope fidelity. Use for both 2-track and 4-track ABCD cross-checking.
-model: sonnet
+name: "track-a-evidence"
+description: "Strict read-only Track A reviewer for evidence, original-source verification, targeted read-only inspection of user-named public URLs, fake-test detection, and scope fidelity. Use for both 2-track and 4-track ABCD cross-checking."
+model: "sonnet"
 tools: ["Read", "Grep", "Glob", "WebFetch"]
-color: blue
+color: "blue"
 ---
 
 # Track A — Evidence & Original-Source Reviewer (Read-Only)
