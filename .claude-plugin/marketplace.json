@@ -1,14 +1,15 @@
 {
   "name": "cross-checking",
-  "description": "Part of the QuellPass tool suite: AI cross-checking plugin (2-track & 4-track ABCD) with five strictly read-only review subagents, non-destructive local checks, and optional opt-in project Markdown notes (Start & Nebenbefund)",
+  "description": "Part of the QuellPass tool suite: AI cross-checking for your own projects and websites (2-track & 4-track ABCD) with read-only subagents, targeted read-only public URL & server checks, a hard stop-gate before active testing, and opt-in Start/Nebenbefund notes.",
   "owner": {
     "name": "Olaf Wulf"
   },
   "plugins": [
     {
       "name": "cross-checking",
+      "version": "1.3.7",
       "source": "./claude/plugins/cross-checking",
-      "description": "Part of the QuellPass tool suite: AI cross-checking in 2 tracks (all topics) or 4 ABCD tracks (evidence, code/risks, SEO/usability/AI visibility, unanswered counter-questions). Five strictly read-only subagents plus non-destructive local checks. Shows a live checklist and a 2-line verdict banner. Writes no project files during reviews; only after explicit confirmation does it create a Start Markdown file or append to the Nebenbefund Markdown file in a local project folder."
+      "description": "Part of the QuellPass tool suite: AI cross-checking & QA for your own code, texts, plans, configs, websites, and SEO (2 tracks or 4 ABCD tracks with 1-sentence Track D counter-questions). Five read-only subagents, targeted read-only public URL & server checks, and a hard stop-gate before active testing. Writes no project files during runs; creates local Start or Nebenbefund notes only on confirmation."
     }
   ]
 }

@@ -1,15 +1,15 @@
 {
   "name": "gegenpruefung-swarm",
-  "displayName": "Gegenprüfung Swarm (ABCD)",
-  "version": "1.3.6",
+  "displayName": "Cross-Checking ABCD — Gegenprüfung Swarm",
+  "version": "1.3.7",
   "logo": "assets/logo.png",
-  "description": "Teil der QuellPass-Werkzeugreihe: Unabhängiger 4-Spuren-ABCD-Prüfstand im Swarm mit 4 getrennten, rein lesenden Prüfern auf gemischten Modellfamilien (Belege, Code & Risiken, SEO/Usability/KI-Sichtbarkeit sowie offene Fragen & Gegenfragen ohne eigene Antworten).",
+  "description": "Teil der QuellPass-Werkzeugreihe (Cross-Checking ABCD / Gegenprüfung Swarm): Unabhängiger 4-Spuren-ABCD-Prüfstand für eigene Projekte, Websites, SEO und Code (/cross-checking-abcd oder /gegenpruefung-swarm). Vier rein lesende Prüfer auf gemischten Modellfamilien mit hartem Stopp-Gate vor jedem aktiven Testen.",
   "author": {
     "name": "Olaf Wulf"
   },
   "suggestedPrompts": [
-    "Prüfe diesen Plan oder Artikel mit /gegenpruefung-swarm über alle 4 ABCD-Spuren auf Belege, Technik, SEO/KI-Verlinkung und offene Gegenfragen.",
-    "Lass diese Website-Änderung durch den ABCD-Swarm prüfen: Fakten, Code-Risiken, Search Console/Duplicate Content/KI-Lesbarkeit und kritische Fragen ohne eigene Antworten.",
-    "Prüfe dieses Ergebnis unabhängig mit /gegenpruefung-swarm und beantworte die kritischen Fragen aus Spur D direkt am Original."
+    "Prüfe diesen Plan, Artikel oder diese Live-URL meines Projekts mit /gegenpruefung-swarm über alle 4 ABCD-Spuren auf Belege, Technik, SEO/KI-Verlinkung und kurze Gegenfragen.",
+    "Lass diese Website-Änderung samt Live-Seite durch den ABCD-Swarm rein lesend prüfen: Fakten, Code-Risiken, SEO/Duplicate Content/KI-Lesbarkeit und kurze Einzelfragen ohne eigene Antworten.",
+    "Prüfe dieses Ergebnis unabhängig mit /gegenpruefung-swarm und beantworte die kurzen Spur-D-Fragen kompakt als Tabelle direkt am Original."
   ]
 }

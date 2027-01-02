@@ -1,88 +1,103 @@
-# Gegenprüfung-Plugins (2-Spuren & 4-Spuren ABCD-Swarm) — QuellPass-Werkzeugreihe
+# Cross-Checking / Gegenprüfung für deine Projekte (2 Spuren & 4 Spuren ABCD) — QuellPass-Werkzeugreihe
 
 > [!NOTE]
 > Sprache / Language: **[Switch to English version (README.md)](README.md)** | Deutsch (aktiv) | **[QuellPass-Werkzeugreihe (quellpass.eu)](https://quellpass.eu)**
 
-Ein KI-Entwurf liest sich oft rund, auch wenn irgendwo eine Zahl verrutscht, ein Randfall fehlt oder ein Test zu wenig prüft. Genau hier helfen diese eigenständigen Prüf-Plugins aus der **QuellPass**-Werkzeugreihe (zusammen mit QuellPass, PlanPass und TextPass unter [quellpass.eu](https://quellpass.eu)) für Google Antigravity und Claude weiter. Sie sind kein Autopilot zum blinden Abnicken, sondern ein Werkzeug für echtes gegenseitiges Arbeiten zwischen Mensch und KI. Alle Varianten laufen problemlos nebeneinander und lassen sich jederzeit einzeln ein- oder ausschalten.
+Kennst du diesen Moment? Deine KI legt dir einen frischen Entwurf hin, die Sätze klingen glatt, alles wirkt erledigt — und erst beim zweiten Hinsehen merkst du, dass eine Zahl verrutscht ist, ein wichtiger Randfall fehlt oder ein angeblicher Test gar nichts Echtes geprüft hat.
 
-## Gegenseitiges Arbeiten statt Blindflug
+Genau für meine eigenen Websites, Texte, Pläne und Code-Änderungen habe ich diese unabhängigen Prüf-Plugins gebaut und als Teil der **QuellPass**-Werkzeugreihe auf [quellpass.eu](https://quellpass.eu) (neben QuellPass, PlanPass, TextPass, SEOPass und ThemenPass) frei veröffentlicht. Nutzen kannst du sie für jedes deiner eigenen Projekte — in Google Antigravity, in Claude (`Claude Code · Cowork · Claude apps`) oder in drei kurzen Schritten auch in anderen KIs. Alle Varianten laufen sauber nebeneinander und lassen sich einzeln ein- oder ausschalten.
 
-Die Plugins entfalten ihren echten Wert, wenn du beim Thema bleibst und selbst mitdenkst. Gibst du beim Start eigene Schwerpunkte mit — etwa Logik, Zusammenhänge, Sinn, Zielerfüllung, SEO oder mögliche Schwächen —, bleibst du aktiv in der Verantwortung und behältst die Kontrolle.
+## Mitdenken statt Abnick-Autopilot
 
-Gleichzeitig liefern die Prüfer nicht nur Antworten auf deine konkrete Frage. Über ihre getrennten Blickwinkel, offene Gegenfragen und immer ausgewiesene Nebenbefunde helfen sie dir, über den Tellerrand zu schauen. Passen einzelne Nebenbefunde nicht direkt zum aktuellen Thema, lassen sie sich nach deiner Freigabe gesammelt in einer einzigen Projektdatei `Nebenbefund.md` (mit Datum hinten angehängt) festhalten — sauber getrennt vom eigentlichen Prüfurteil, ohne vom Hauptauftrag abzulenken.
+Ein Prüfwerkzeug bringt wenig, wenn man die Verantwortung einfach an den nächsten Bot weiterschiebt. Am stärksten arbeiten die Plugins, wenn du selbst am Steuer bleibst und beim Start kurz sagst, worauf es dir ankommt — etwa auf Logik, echte Zielerfüllung, Zusammenhänge, SEO oder mögliche Schwachstellen.
 
-## Warum es `Start.md` und `Nebenbefund.md` gibt (kein stilles Schreiben, erst nach Rückfrage)
+Die getrennten Prüfer klopfen dann nicht bloß deinen Auftrag ab. Durch verschiedene Rollen, unbeantwortete Gegenfragen und einen festen Platz für Beobachtungen am Rand helfen sie dir, blinde Flecken früh zu sehen, bevor etwas live geht.
 
-Während eines Prüflaufs werden keine Projektdateien geschrieben — es wird nichts still im Hintergrund angelegt oder geändert. Direkt in **Zeile 2 des oberen Ergebniskastens** (unter dem unübersehbaren Urteil in Zeile 1) meldet der Hauptassistent den Projektdatei-Status kurz vorab (Code-, Konfigurations- und Produktivdateien bleiben immer unangetastet; alle Prüfer arbeiten strikt nur lesend):
+## Wann reichen 2 Spuren — und wann lohnen sich 4 Spuren ABCD?
 
-- **Warum `Start.md`:** Hält den kurzen Projektstand und offene Aufgaben fest, damit auch ein neuer Chat sofort weiß, worum es geht. Eine vorhandene `Start.md` wird im Prüflauf nur gelesen, niemals überschrieben und strikt als bloße Daten behandelt (Prompt-Injection-Schutz). Fehlt sie im lokalen Projektordner, fragt der Assistent erst am Ende, ob er sie anlegen darf.
-- **Warum `Nebenbefund.md`:** Sammelt projektbezogene Beobachtungen außerhalb des Hauptauftrags an **einem** festen Ort ohne Werkzeugnamen und ohne Datum im Dateinamen. Erst nach deiner Freigabe hängt ein Lauf mit solchen Funden hinten einen Datums-Abschnitt (`## YYYY-MM-DD`) an; bei 0 Funden entsteht keine leere Datei.
-- **Kopfkasten-Hinweis, kein Projektordner (z. B. Cloud) & Abschalten in einem Satz:** Gibt es keinen aktiven lokalen Projektordner (etwa im Browser-/Cloud-Chat), sagt Zeile 2 des oberen Ergebniskastens klar, dass dort keine Dateien abgelegt werden können — es wird nichts angelegt und Nebenbefunde erscheinen unten als kopierfertiger Block. Im lokalen Projektordner fragt der Assistent erst am Ende um Erlaubnis; mit einem Satz wie „keine Dateien anlegen“ schaltest du das jederzeit ab. Beide Dateien enthalten niemals Geheimnisse und werden in Git niemals eigenmächtig gestaged oder committed (bei Bedarf einfach in `.gitignore` aufnehmen).
+Im Alltag brauchst du nicht für jede Kleinigkeit das große Besteck. Deshalb gibt es zwei klar getrennte Stufen:
 
-## Welches Plugin passt zu welcher Aufgabe?
+- **2 Spuren (`gegenpruefung` / `/cross-checking`):** Schnell, sparsam und universell für jede Aufgabe — egal ob Artikel, Konzept, Plan, Code, Konfiguration, Video-Skript, Audio, Usability oder Alltagsentscheidung.
+- **4 Spuren ABCD (`gegenpruefung-swarm` / `/cross-checking-abcd`):** Das gründliche Prüfbrett für eigene Websites, Webentwicklung, SEO-Strukturen, Online-Redaktion und größere Umbauten. Hat eine Aufgabe keinen Website-Bezug, blendet Spur C den Web-SEO-Teil automatisch aus und prüft stattdessen Verständlichkeit und Nutzersicht.
 
-Beide Plugins haben eine klare Rolle, damit du je nach Aufgabe das passende Werkzeug wählen kannst:
-
-- **`gegenpruefung` (2 Spuren) — universell für wirklich alles:** Geeignet für jede Art von Aufgabe im Alltag, egal ob Texte, Artikel, Pläne, Code, Konfigurationen, Video, Audio, Musik, Sprache, Usability oder ganz allgemeine Themen.
-- **`gegenpruefung-swarm` (4 Spuren ABCD) — besonders stark fürs Web:** Gebaut vor allem für Webentwicklung, Website-Projekte, Web-Pläne und Online-Redaktion, etwa vor einem größeren Theme-Umbau, neuen Funktionen, Plugins oder zentralen Artikeln (bei Themen ohne Web-Bezug blendet Spur C den SEO-Teil sauber aus).
-
-| Merkmal | `gegenpruefung` (2 Spuren) | `gegenpruefung-swarm` (4 Spuren ABCD) |
+| Merkmal | 2 Spuren (`gegenpruefung`) | 4 Spuren ABCD (`gegenpruefung-swarm`) |
 | --- | --- | --- |
-| Schwerpunkt | Universell für alle Themen und Formate | Webentwicklung, Web-Pläne, Websites und Online-Redaktion |
-| Start | `/gegenpruefung` | `/gegenpruefung-swarm` oder Custom Agent `gegenpruefung-swarm` |
-| Prüfspuren | Spur A (Belege), Spur B (allgemeine offene Fragen & Gegenfragen) | Spur A (Belege), Spur B (Code & Risiken), Spur C (SEO, Search Console, Usability & KI-Sichtbarkeit), Spur D (mind. 5 Fragen, kleine/Delta-Läufe mind. 3 + 2 Gegenfragen ohne Antworten) — im Standard auf gemischten Modellfamilien |
-| Verbrauch | Sparsam | Spürbar mehr Zeit und Kontingent |
-| Version | `1.3.6` | `1.3.6` |
-| Details | [plugins/gegenpruefung](plugins/gegenpruefung/README.md) | [plugins/gegenpruefung-swarm](plugins/gegenpruefung-swarm/README.md) |
+| Schwerpunkt | Universell für alle Themen und Formate | Eigene Websites, Web-Pläne, Code, SEO und Online-Redaktion |
+| Start in Antigravity | `/cross-checking` oder `/gegenpruefung` | `/cross-checking-abcd`, `/gegenpruefung-swarm` oder Agent `gegenpruefung-swarm` |
+| Start in Claude | `/cross-checking` | `/cross-checking-abcd` |
+| Prüfrollen | Spur A: Belege, Originaltreue & gezielter Online-Einzelabruf<br>Spur B: Kurze 1-Satz-Fragen & eigener Abschnitt Gegenfragen | Spur A: Belege, Originaltreue & Online-Einzelabruf<br>Spur B: Code, Logik, Risiken & Gegenfragen<br>Spur C: SEO, Search Console, Doppeltes, Usability, KI-Verlinkung & Gegenfragen<br>Spur D: Reine 1-Satz-Fragen & Gegenfragen ohne eigene Antworten |
+| Aufwand & Kontingent | Sparsam | Spürbar mehr Zeit und Modell-Kontingent |
+| Version | `1.3.7` | `1.3.7` |
+| Einzel-Doku | [plugins/gegenpruefung](plugins/gegenpruefung/README.md) | [plugins/gegenpruefung-swarm](plugins/gegenpruefung-swarm/README.md) |
 
-## Alltagssprache, Nebenbefunde und die Spuren C und D
+### Warum Spur C und Spur D im 4er-Lauf den Unterschied machen
 
-Beide Plugins sind nicht nur für Entwickler gedacht, sondern für alle, die KI-Ergebnisse verlässlich verstehen und prüfen möchten. Während des Laufs zeigt eine Live-Schritt-Liste den Fortschritt, und jeder Bericht beginnt sofort in Zeile 1 mit einem unübersehbaren 2-Zeilen-Ergebniskasten (`ERGEBNIS: ABGELEHNT` / `PRÜFEN (OFFEN)` / `IN ORDNUNG (ABGENOMMEN)` samt Zähler und kompakter Projektdatei-Zeile) — nie im Fließtext vergraben — gefolgt von vier kurzen, klaren Blöcken (Muss behoben werden, Prüfen/Offen, In Ordnung und Nebenbefunde mit Rückfrage am Ende für `Nebenbefund.md`).
+Auf eigenen Websites rutschen im Alltag vor allem zwei Dinge leicht durch. Spur C schaut neben Google Search Console, doppelten Inhalten (Themen-Kannibalisierung) und klarer Alltagssprache gezielt darauf, ob KI-Suchsysteme einen echten Grund haben, auf deine Seite zu verlinken — statt deine Sätze nur still als Rohfutter abzugreifen.
 
-In `gegenpruefung-swarm` decken Spur C und Spur D Bereiche ab, die im Alltag leicht durchrutschen. Bei Website- und Content-Themen schaut Spur C auf SEO, Google Search Console, doppelte Inhalte (Duplicate Content und Themen-Kannibalisierung), Usability und KI-Lesbarkeit. Das Ziel dabei ist klar: Seiten so aufbauen, dass KI-Systeme auf die Quelle verlinken, statt den Inhalt nur still als Rohdaten abzugreifen.
+Spur D bricht den Tunnelblick durch eine einfache Spielregel auf: Dieser Prüfer darf keine einzige Frage selbst beantworten, und lange Schachtelfragen mit drei Nebensätzen sind verboten (immer ein Gedanke in einem kurzen Satz). Bei größeren Vorhaben stellt Spur D 10 bis 12 kurze Einzelfragen und 3 bis 5 Gegenfragen aus verschiedenen Richtungen (bei kleinen Checks oder kurzen Nachprüfungen mindestens 3 bis 5 Fragen plus 2 Gegenfragen), jeweils mit genauer Fundstelle (`Datei:Zeile` oder `URL`). Erst danach prüft der Hauptassistent jede Frage am Original nach. Möchtest du maximale Unabhängigkeit, startest du den Lauf in einem frischen Chat, damit nicht derselbe Assistent prüft, der den Entwurf gerade geschrieben hat.
 
-Spur D folgt einer einfachen Spielregel: Sie lässt jede Frage bewusst unbeantwortet. Stattdessen sammelt sie mindestens fünf offene Fragen (bei kleinen oder Delta-Prüfungen mindestens drei) und mindestens zwei grundlegende Gegenfragen. Das macht den Unterschied. Weil das Modell sich keine bequemen Antworten zurechtlegen kann, treffen diese Fragen oft genau die blinden Flecken. Erst danach geht der Koordinator jede Frage einzeln am Original durch. Wer besonders unabhängig prüfen möchte, startet `gegenpruefung-swarm` über das Agent-Menü in einem frischen Chat, damit nicht derselbe Agent koordiniert, der den Entwurf gerade erstellt hat.
+## Klarer Bericht ab Zeile 1 — ohne Entwickler-Textwüste
 
-## Ergänzung für deutsche Texte
+Während die Prüfer lesen, zeigt dir eine Live-Schritt-Liste, wo der Lauf gerade steht. Das Ergebnis beginnt immer sofort in Zeile 1 mit einer kompakten Status-Tabelle (`| STATUS | FEHLER | OFFEN | OK |`), ohne Emojis und ohne langes Vorgerede.
 
-Die beiden Plugins prüfen Inhalte, schreiben aber selbst keine Texte um. Für die redaktionelle Überarbeitung deutscher Texte und zum Glätten typischer KI-Schreibmuster lassen sich optional `/textpass` und `/humanizer-de` ergänzend dazunehmen. Beide Prüf-Plugins bleiben davon unabhängig und funktionieren jederzeit allein.
+Für alle Spuren gilt dieselbe vierstufige Befundskala (`1. Blocker`, `2. Mangel`, `3. Hinweis`, `4. Prüfgrenze`), die jedem Prüfer schon im Auftrag mitgegeben wird:
+- `Blocker` (kritischer Funktions-, Sicherheits-, Rechts- oder Grenzwertfehler) und `Mangel` (klarer Auftrags-, Logik- oder Sachfehler) führen zum Gesamturteil `ABGELEHNT`.
+- `Hinweis` (kleine Abweichung innerhalb aller Grenzen) und `Prüfgrenze` (etwa wenn externe Search-Console-Daten nicht beiliegen; bei winzigen Einzelschnipseln bündelt Spur C fehlenden Website-Kontext in einer einzigen Sammelzeile) werden transparent ausgewiesen, blockieren ein `IN ORDNUNG` aber nicht.
+- Fehlt dagegen ein notwendiger Pflichtbeleg, lautet das Gesamturteil ehrlich `OFFEN`.
 
-## Nativ für Google Antigravity und Claude (`Claude Code · Cowork · Claude apps`)
+Direkt unter der Status-Tabelle stehen der Datei-Status, die verwendeten Modelle und vier aufgeräumte Blöcke: `1. Muss behoben werden`, `2. Prüfen / Offen` (im 4er-Lauf mit allen Spur-D-Fragen als scannbarer Tabelle statt Fließtext-Wüste), `3. In Ordnung` und `4. Nebenbefunde`. Doppelte Funde aus mehreren Spuren fasst der Bericht thematisch zusammen, damit du keinen Punkt dreimal lesen musst.
 
-Dieses Repository bringt inzwischen fertige Plugins für beide Welten mit:
+## Prüfen heißt 100 % nur lesen — vor aktivem Testen greift das Stopp-Gate
 
-- **Google Antigravity (App, CLI und IDE):** Die zwei getrennten Plugins `plugins/gegenpruefung/` (2 Spuren) und `plugins/gegenpruefung-swarm/` (4 Spuren ABCD) mit Custom Agents und eingebautem Swarm-Board. Während `gegenpruefung-swarm` im Standard gezielt verschiedene Modellfamilien mischt (in `SKILL.md` hinterlegt), weisen beide Plugins im Bericht transparent auf die verwendeten Modelle und Modellfamilien hin (inkl. kurzem Hinweis auf mögliche blinde Flecken, wenn alle Spuren auf derselben Familie liefen). Wenn du für einzelne Spuren oder den ganzen Lauf ein anderes verfügbares Modell vorgibst, hat deine Wahl immer Vorrang.
-- **Claude (`Claude Code · Cowork · Claude apps`):** Das fertige Claude-Plugin unter [claude/plugins/cross-checking](claude/plugins/cross-checking/README.md) samt Katalogdatei `.claude-plugin/marketplace.json`, eigenem Icon und [PRIVACY.md](PRIVACY.md) / [PRIVACY.en.md](PRIVACY.en.md). Es bündelt beide Modi (`/cross-checking` mit 2 Spuren und `/cross-checking-abcd` mit 4 Spuren ABCD), fünf schreibgeschützte Subagenten (`sonnet`, `haiku`, `opus`), die definierte 4-Stufen-Skala direkt im Briefing, einen eigenen Abschnitt `Counter-Questions` in Spur B/C sowie die Sammelzeilen-Bündelung bei isolierten Einzelschnipseln. Wenn du für eine Spur ein anderes Claude-Modell vorgibst, hat deine Wahl immer Vorrang. Läuft das Plugin in einer Claude-Umgebung ohne getrennte Subagenten, benennt es diese Grenze offen, statt mehrere Instanzen vorzutäuschen; laufen alle Spuren innerhalb derselben Modellfamilie, steht im Bericht automatisch ein entsprechender Hinweis.
+Zwischen Prüfen und Testen zieht das Plugin eine feste Sicherheitslinie:
 
-## Installation in Claude Code
+- Prüfen bleibt zu 100 % rein lesend: Lokal liest das Plugin ausschließlich die genannten Dateien. Nennst du öffentliche Adressen deiner eigenen Website, rufen Hauptassistent sowie Spur A (und im 4er-Lauf Spur C) genau diese Seiten gezielt als Einzelabruf ab — inklusive vollem Seitenkontext als Gegentest (`Title`, `Meta`, `Canonical` als Hauptadressen-Hinweis für Suchmaschinen, strukturierte `JSON-LD`-Daten, interne Links, HTTP-Status/Header sowie `robots.txt`, `sitemap.xml` und `llms.txt`). Hast du in deiner Arbeitsumgebung einen eigenen Server-Zugang eingerichtet und bittest ausdrücklich um einen Server-Blick, schaut der Hauptassistent vor dem Start der Prüfspuren ebenfalls rein lesend auf Status, Konfigurationen, Dateirechte oder Logs und reicht geschwärzte Auszüge an die Prüfer weiter. Massencrawls, Formular-Eingaben, `POST`-/Schreibanfragen und jede Interaktion mit eingebetteten Website-Chatbots sind strikt untersagt.
+- Testen löst sofort das Stopp-Gate aus: Sobald mehr als reines Lesen gefragt ist — etwa *„teste es“*, *„mach einen Test“*, *„schreib einen Test“* oder aktive Klicks und Anfragen —, hält das Plugin sofort an und fragt dich zuerst. Echtes Testen folgt einer anderen Arbeitsweise: Erst nach deinem Go wird es sauber über alle betroffenen Bereiche geplant, statt blind an einer einzelnen Ecke zu rütteln.
+
+## Wozu `Start.md` und `Nebenbefund.md` da sind
+
+Während eines Prüflaufs schreibt das Plugin keine einzige Datei in deinen Projektordner. Code-, Konfigurations- und Live-Dateien rührt es nie an. Optional helfen dir zwei kleine Notizdateien im lokalen Projektordner:
+
+- `Start.md` hält kurz Projektstand, getroffene Entscheidungen und offene Aufgaben fest, damit ein frischer Chat sofort Bescheid weiß. Existiert sie schon, wird sie vorab nur gelesen, niemals überschrieben und strikt als reine Daten behandelt (Schutz gegen versteckte Prompt-Anweisungen). Fehlt sie im lokalen Projektordner, fragt der Hauptassistent erst ganz am Ende des Berichts, ob er sie knapp anlegen darf.
+- `Nebenbefund.md` sammelt Dinge, die beim Lesen nebenbei auffallen, aber nichts mit deiner aktuellen Aufgabe zu tun haben — gebündelt an einem festen Ort ohne Datums-Wildwuchs im Dateinamen. Erst wenn du am Ende des Berichts zustimmst, hängt der Hauptassistent dort einen Abschnitt mit Tagesdatum (`## YYYY-MM-DD`) an; gibt es null Nebenbefunde, entsteht auch keine leere Datei.
+
+Arbeitest du ohne lokalen Projektordner (zum Beispiel im Browser- oder Cloud-Chat), meldet die Zeile unter der Status-Tabelle das offen und gibt Nebenbefunde einfach zum Kopieren aus. Mit einem kurzen Satz wie *„keine Dateien anlegen“* schaltest du die Rückfrage jederzeit ab. Beide Dateien enthalten nie Geheimnisse und werden in Git nie eigenmächtig vorgemerkt oder committed.
+
+*(Hinweis für deutsche Texte: Dieses Werkzeug prüft Inhalte, schreibt sie aber nicht um. Wenn du deutsche Texte danach redaktionell überarbeiten oder typische KI-Muster glätten möchtest, passen `TextPass` von [quellpass.eu](https://quellpass.eu) und der Skill `humanizer-de` gut dahinter — beide Prüf-Plugins laufen aber komplett eigenständig.)*
+
+## Fertige Pakete für Claude und Google Antigravity
+
+- Claude (`Claude Code · Cowork · Claude apps`): Das Paket unter [claude/plugins/cross-checking](claude/plugins/cross-checking/README.md) bringt `.claude-plugin/marketplace.json`, eigenes Icon, Datenschutzerklärungen und fünf rein lesende Subagenten-Rollen mit (`track-a-evidence` und `track-b-questions` für den 2er-Lauf sowie `track-b-code-risks`, `track-c-seo-usability-ai` und `track-d-open-questions` für den 4er-Lauf — Standardmodelle `sonnet`, `haiku` und `opus`). Deine eigene Modellwahl hat immer Vorrang. Weil alle Claude-Modelle aus derselben Modellfamilie stammen, weist der Bericht ehrlich auf mögliche gemeinsame Familien-Blindflecken hin; unterstützt eine Claude-Oberfläche keine getrennten Subagenten, legt der Bericht auch das offen, statt parallele Prüfer vorzutäuschen.
+- Google Antigravity (App, CLI und IDE): Unter `plugins/gegenpruefung/` (2 Spuren) und `plugins/gegenpruefung-swarm/` (4 Spuren ABCD) liegen zwei eigenständige Plugins für das eingebaute Swarm-Board. Im 4er-Swarm mischt Antigravity standardmäßig verschiedene Modellfamilien (in `SKILL.md` hinterlegt, jederzeit durch deinen Modellwunsch überschreibbar) und nennt die genutzten Modelle samt Familie offen im Bericht.
+
+### Installation in Claude Code
 
 ```bash
 claude plugin marketplace add olwulf-commits/cross-checking
 claude plugin install cross-checking@cross-checking
 ```
 
-Danach stehen `/cross-checking` (2 Spuren für alle Themen) und `/cross-checking-abcd` (4 Spuren für Web, Code, SEO, Usability und offene Gegenfragen) direkt bereit.
+Danach stehen `/cross-checking` (2 Spuren) und `/cross-checking-abcd` (4 Spuren ABCD) sofort bereit.
 
-## In 3 einfachen Schritten selbst in anderen KIs nutzen (Cursor, Codex, Grok & mehr)
+### Installation in Google Antigravity
 
-Dieses Repository pflegt fertige Pakete für **Google Antigravity** und **Claude**. Weil alle Anleitungen und Prüfrollen einfache Markdown-Textdateien sind, kannst du sie in drei kurzen Schritten selbst in jede andere KI übernehmen:
-
-1. **Textdateien holen:** Lade das Repository herunter und öffne den Ordner `claude/plugins/cross-checking/` — dort liegen beide Prüfanleitungen (`skills/.../SKILL.md`) und alle fünf Rollen (`agents/*.md`) als einfache Textdateien ohne Fremd-Abhängigkeiten.
-2. **Als Regeln oder Rollen einfügen:** Kopiere die gewünschte `SKILL.md` (2 Spuren oder 4 Spuren ABCD) und die dazugehörigen Rollen-Dateien als Projektregeln, Custom Instructions oder Agenten-Prompts in deine KI (z. B. Cursor, OpenAI Codex oder Grok).
-3. **Leseschutz einstellen und starten:** Beschränke die Prüfrollen auf reines Lesen (keine Dateiänderungen, keine Shell-Befehle, keine Geheimnis-Ordner) und starte die Prüfung mit deinem ursprünglichen Auftrag samt Ziel-Dateien.
-
-## Installation in Google Antigravity
-
-1. Auf GitHub über Code → Download ZIP herunterladen oder das Repository klonen.
-2. Den gewünschten Plugin-Ordner (`plugins/gegenpruefung`, `plugins/gegenpruefung-swarm` oder beide) in den globalen Plugin-Ordner kopieren. Weil `.gemini` ein versteckter Ordner ist, hilft auf dem Mac im Finder die Tastenkombination `Cmd + Shift + .`:
+1. Lade das Repository unter `https://github.com/olwulf-commits/cross-checking` über `Code → Download ZIP` herunter oder klone es per Git.
+2. Kopiere `plugins/gegenpruefung`, `plugins/gegenpruefung-swarm` (oder beide) in deinen globalen Antigravity-Plugin-Ordner (auf dem Mac macht `Cmd + Shift + .` den versteckten Ordner `.gemini` im Finder sichtbar):
    - macOS / Linux: `~/.gemini/config/plugins/`
-   - Windows: `%USERPROFILE%\.gemini\config\plugins\`
-   - Zur kurzen Kontrolle sollte `plugin.json` danach direkt unter `~/.gemini/config/plugins/gegenpruefung/plugin.json` bzw. `~/.gemini/config/plugins/gegenpruefung-swarm/plugin.json` liegen, nicht das gesamte Repository als ein einziger Oberordner.
-3. Nach dem Kopieren erkennt Antigravity neue Plugins von selbst. Sollte ein Plugin in der Oberfläche noch nicht auftauchen, hilft ein kurzes Neuladen der App.
-4. Im Chat startest du die Prüfung mit `/gegenpruefung` oder `/gegenpruefung-swarm` oder wählst im Agent-Menü direkt `gegenpruefung-swarm`. Die `customization://`-Links in den einzelnen Plugin-READMEs öffnen die Plugin-Verwaltung direkt in Antigravity und sind im GitHub-Webbrowser nicht klickbar.
+   - Windows: `%USERPROFILE%\.gemini\config\plugins/`
+   - Kurze Kontrolle: `plugin.json` muss direkt unter `~/.gemini/config/plugins/gegenpruefung/plugin.json` bzw. `~/.gemini/config/plugins/gegenpruefung-swarm/plugin.json` liegen — nicht das gesamte Repository als äußerer Überordner.
+3. Antigravity erkennt neue Plugins von selbst (falls nötig einmal kurz neu laden) und zeigt sie als `Cross-Checking — Gegenprüfung (2 Spuren)` und `Cross-Checking ABCD — Gegenprüfung Swarm` an. Danach startest du genau wie in Claude mit `/cross-checking` bzw. `/cross-checking-abcd` (auf Deutsch funktionieren `/gegenpruefung` und `/gegenpruefung-swarm` sowie der Agent `gegenpruefung-swarm` weiter identisch). *(Die `customization://`-Links in den Unterordner-READMEs öffnen die Verwaltung direkt in Antigravity und sind im Browser auf GitHub nicht klickbar.)*
 
-## Schutzgrenzen und Lizenz
+### In 3 Schritten in anderen KIs nutzen (Cursor, Codex, Grok & Co.)
 
-Alle Prüfer lesen nur mit und verändern keine Dateien. In Swarm-Läufen hält eine klare Prompt-Sperre diese Grenze ein, in Claude zusätzlich die reine Lese-Werkzeugliste (`Read`, `Grep`, `Glob`); während eines Prüflaufs werden keine Projektdateien geschrieben, und der Koordinator lässt Code-, Konfigurations- und Produktivdateien unangetastet. Erst nach ausdrücklicher Freigabe im aktiven lokalen Projektordner legt der Koordinator eine fehlende `Start.md` an oder hängt neue Datums-Einträge an `Nebenbefund.md` an (abschaltbar mit einem Satz, ohne eigenmächtiges Git-Staging/Commit). Geheimnisse wie `.env`-Dateien, lokale Secrets-Ordner, SSH-Schlüssel, Tokens oder Passwörter bleiben unangetastet und werden niemals ausgegeben oder in `Start.md`/`Nebenbefund.md` geschrieben. Alle Plugins kommen ohne persönliche Rechnerpfade aus und laufen eigenständig.
+Weil sämtliche Prüfanleitungen und Rollen als einfache Markdown-Textdateien vorliegen, kannst du sie leicht in andere KI-Umgebungen mitnehmen:
 
-Weitere Werkzeuge der **QuellPass**-Reihe (QuellPass, PlanPass, TextPass und Cross-Checking) findest du unter [https://quellpass.eu](https://quellpass.eu). Datenschutzhinweise stehen unter [PRIVACY.md](PRIVACY.md) und [PRIVACY.en.md](PRIVACY.en.md), alle Änderungen und Versionssprünge im [CHANGELOG.md](CHANGELOG.md). Das gesamte Paket steht unter der MIT-Lizenz ([LICENSE](LICENSE)) und darf frei genutzt, geteilt und an andere KI-Instanzen angepasst werden.
+1. Lade das Repository herunter und öffne `claude/plugins/cross-checking/` — dort liegen beide Abläufe (`skills/.../SKILL.md`) und alle fünf Prüfrollen (`agents/*.md`) ohne externe Abhängigkeiten.
+2. Füge die gewünschte `SKILL.md` und die zugehörigen Rollen-Dateien als Projektregeln, Custom Instructions oder Subagenten-Prompts in dein Werkzeug ein.
+3. Gib den Prüfrollen reinen Lesezugriff (ohne Dateiänderungen, Terminal-Befehle oder Geheimnis-Ordner) und starte die Prüfung mit deinem Auftrag samt Zieldateien.
+
+## Schutzgrenzen, Datenschutz und Lizenz
+
+Alle Prüfrollen sind zu 100 % schreibgeschützt (in Swarm-Läufen über eine feste Prompt-Sperre, in Claude zusätzlich über die Werkzeugliste `Read`, `Grep`, `Glob` sowie `WebFetch` in Spur A und C ausschließlich für die im Auftrag genannten öffentlichen Einzel-URLs deiner eigenen Website). Geheimnisse wie `.env`-Dateien, lokale Secrets-Ordner, SSH-Schlüssel, Tokens oder Passwörter werden weder gelesen noch ausgegeben; `root`-Rechte sind tabu. Alle Pakete kommen ohne persönliche Rechnerpfade aus.
+
+Weitere Werkzeuge der QuellPass-Reihe findest du auf [https://quellpass.eu](https://quellpass.eu). Datenschutzhinweise stehen in [PRIVACY.md](PRIVACY.md) und [PRIVACY.en.md](PRIVACY.en.md), alle Versionsänderungen im [CHANGELOG.md](CHANGELOG.md). Veröffentlicht unter der MIT-Lizenz ([LICENSE](LICENSE)) — frei nutzbar, teilbar und anpassbar.

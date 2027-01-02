@@ -6,6 +6,13 @@ Every change updates the version number in the affected `plugin.json` (Semantic 
 Alle wichtigen Änderungen an diesem Repository und seinen Plugins werden hier festgehalten.
 Bei jeder Änderung wird die Versionsnummer in der jeweiligen `plugin.json` erhöht (Semantic Versioning: `MAJOR.MINOR.PATCH`) und hier dokumentiert.
 
+## [1.3.7] - 2027-01-02
+
+### Added / Changed — Hinzugefügt / Geändert
+- **Strictly read-only online & own-server checks + hard stop-gate before active testing (Antigravity `gegenpruefung-swarm`, `gegenpruefung` & Claude `cross-checking`):** Clarified that all plugins target reviewing the user's own projects and websites. Reviewing stays 100% read-only and now permits targeted single read-only fetches of user-named public URLs — including full relevant page context (HTML/text, title/meta/canonical/JSON-LD, internal links, HTTP status & headers, `robots.txt`, `sitemap.xml`, `llms.txt`) — plus read-only inspection of the user's own configured server in Step 0 when explicitly requested. Strictly banned: mass crawling, form submissions, POST/write actions, and any interaction with website AI widgets/chatbots. Any request for active testing triggers an immediate stop-gate requiring explicit user approval scoped across all affected areas rather than a single isolated part. Added `WebFetch` to Claude's `track-a-evidence` and `track-c-seo-usability-ai` subagents and disclosed all read-only actions accurately in `plugin.json` (`<= 480` chars), `marketplace.json`, inner `README.md`, and `PRIVACY` files.
+- **Track D true triangulation with strict 1-sentence single questions (ban on compound questions):** Banned long nested/compound multi-part questions in Track D (and Track B in 2-track mode). For larger web, SEO, code, article, server, or plan topics, Track D now produces **10–12 short single open questions** and **3–5 short counter-questions** (at least **3–5 + 2** for small/delta checks), each with a precise anchor (`file:line` or `URL`) and zero self-written answers; the coordinator quality gate enforces splitting compound questions.
+- **Streamlined, deduplicated non-developer output & unified `Cross-Checking` commands:** Kept the compact status table in line 1, turned all Track D answers in Block 2 into a compact scannable table (`Nr. | Kurze Frage | Geprüfte Antwort + Fundstelle (1–2 Sätze) | Status`), merged overlapping findings from Tracks A, B, and C by topic so every point appears only once in plain everyday language, and added `/cross-checking` and `/cross-checking-abcd` aliases alongside `/gegenpruefung` and `/gegenpruefung-swarm` in Google Antigravity (`0` image bytes changed).
+
 ## [1.3.6] - 2027-01-01
 
 ### Fixed — Behoben

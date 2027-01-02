@@ -1,6 +1,6 @@
 # Datenschutzhinweis für Cross-Checking (Gegenprüfung)
 
-Stand: 31. Dezember 2026
+Stand: 1. Januar 2027
 
 [English version](PRIVACY.en.md)
 
@@ -10,7 +10,7 @@ Durch die Nutzung der Plugins erhält Olaf Wulf keinen Zugriff auf eingegebene T
 
 Die verwendete KI-Anwendung (z. B. Claude, Claude Code oder Google Antigravity) verarbeitet Eingaben, Dateien und Ausgaben nach den Bedingungen und Datenschutzhinweisen ihres jeweiligen Anbieters. Cross-Checking verändert diese Verarbeitung oder die dort geltenden Speicherfristen nicht.
 
-Alle Prüfrollen arbeiten strikt nur lesend und dürfen keine `.env`-Dateien, Secrets-Ordner, SSH-Konfigurationen, Schlüssel oder Passwörter auslesen oder ausgeben. Während des Prüflaufs werden keine Projektdateien geschrieben; der Hauptassistent meldet den Projektdatei-Status direkt im oberen Ergebniskasten vorab und legt eine fehlende `Start.md` oder neue Datums-Einträge in `Nebenbefund.md` in einem aktiven lokalen Projektordner erst nach ausdrücklicher Freigabe der nutzenden Person lokal in deren eigener Umgebung an (mit einem Satz abschaltbar; ohne lokalen Projektordner werden keine Dateien angelegt; Code- und Produktivdateien bleiben unangetastet).
+Alle Prüfrollen arbeiten strikt nur lesend und dürfen keine `.env`-Dateien, Secrets-Ordner, SSH-Konfigurationen, Schlüssel oder Passwörter auslesen oder ausgeben. Betrifft ein Prüfauftrag ausdrücklich genannte öffentliche URLs eigener Websites (oder einen vom Nutzer eingerichteten eigenen Server-Zugang), erfolgen ausschließlich gezielte, rein lesende Einzelabrufe über die jeweilige KI-Anwendung der nutzenden Person (kein Massencrawl, keine Formulare, keine Schreibaktionen, kein Kontakt mit Website-Chatbots und sofortiges Stopp-Gate vor jedem aktiven Testen). Während des Prüflaufs werden keine Projektdateien geschrieben; der Hauptassistent meldet den Projektdatei-Status direkt unter der oberen Status-Tabelle vorab und legt eine fehlende `Start.md` oder neue Datums-Einträge in `Nebenbefund.md` in einem aktiven lokalen Projektordner erst nach ausdrücklicher Freigabe der nutzenden Person lokal in deren eigener Umgebung an (mit einem Satz abschaltbar; ohne lokalen Projektordner werden keine Dateien angelegt; Code- und Produktivdateien bleiben unangetastet).
 
 Bei freiwilligen Kontaktaufnahmen oder öffentlichen GitHub-Beiträgen erhält der Herausgeber die dort mitgeteilten Informationen zur Bearbeitung des Anliegens (Rechtsgrundlage: Art. 6 Abs. 1 Buchst. f DSGVO). Sie werden gelöscht, sobald sie für die Bearbeitung und gesetzliche Pflichten nicht mehr erforderlich sind. Bitte veröffentlichen Sie keine vertraulichen Texte oder persönlichen Daten Dritter.
 
